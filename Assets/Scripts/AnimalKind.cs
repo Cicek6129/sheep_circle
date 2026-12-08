@@ -28,6 +28,11 @@ namespace SheepCircle
                  "empty just keeps the standing sprite.")]
         public Sprite koSprite;
 
+        [Tooltip("Walk cycle, played while the animal moves and advanced by the " +
+                 "distance it covers, so feet keep pace with the ground. Empty keeps " +
+                 "the standing sprite.")]
+        public Sprite[] walkFrames;
+
         [Header("Gameplay")]
         [Tooltip("World-space diameter of the animal.")]
         public float size = 0.62f;

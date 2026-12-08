@@ -124,8 +124,10 @@ namespace SheepCircle.EditorTools
             SceneSetupHelper.SetupLevelUI();
             AudioSetupHelper.InjectAudio();
             KnockoutSetupHelper.Setup();
+            WalkSetupHelper.SetupAndSave();
             DecorSetupHelper.Setup();
-            TitleDecorSetupHelper.Setup();
+            TitleScreenSetup.BuildAndSave();
+            GameOverSetup.BuildAndSave();
 
             var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(AssetDatabase.GetAssetPath(sceneAsset), true) };
@@ -409,8 +411,6 @@ namespace SheepCircle.EditorTools
             audioMgr.AddComponent<AudioManager>();
 
             GameObject start = BuildStartPanel(canvasGo.transform,
-                                               out RectTransform playButton,
-                                               out TextMeshProUGUI startBest,
                                                out UnityEngine.UI.Image soundImg,
                                                out Sprite soundOn, out Sprite soundOff);
 
@@ -430,8 +430,6 @@ namespace SheepCircle.EditorTools
             so.FindProperty("retryButton").objectReferenceValue = retryBtn.rectTransform;
             so.FindProperty("playHud").objectReferenceValue = playHud;
             so.FindProperty("startPanel").objectReferenceValue = start;
-            so.FindProperty("startButton").objectReferenceValue = playButton;
-            so.FindProperty("startBestText").objectReferenceValue = startBest;
             so.FindProperty("soundButtonImage").objectReferenceValue = soundImg;
             so.FindProperty("soundOnSprite").objectReferenceValue = soundOn;
             so.FindProperty("soundOffSprite").objectReferenceValue = soundOff;
@@ -457,11 +455,10 @@ namespace SheepCircle.EditorTools
             return hud;
         }
 
-        /// <summary>The card the player sees before the first round. Nothing on
-        /// it is clickable - GameManager starts on any tap - so it needs no
-        /// EventSystem, which the scene deliberately does without.</summary>
-        static GameObject BuildStartPanel(Transform canvas, out RectTransform playButton,
-                                          out TextMeshProUGUI bestLine,
+        /// <summary>The empty title panel and its sound button. The screen itself
+        /// is laid out by <see cref="TitleScreenSetup"/> once the other helpers
+        /// have run.</summary>
+        static GameObject BuildStartPanel(Transform canvas,
                                           out UnityEngine.UI.Image soundImg,
                                           out Sprite soundOn, out Sprite soundOff)
         {
@@ -473,75 +470,7 @@ namespace SheepCircle.EditorTools
             rect.anchorMax = Vector2.one;
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
-
-            // Lighter than the game-over veil: the board should still read
-            // through it, since it is the best advert the game has.
-            start.AddComponent<Image>().color = new Color(0.05f, 0.09f, 0.06f, 0.58f);
-
-            // Card and button are sized from their own artwork's aspect, then the
-            // logo and button are stacked around the card. Redrawing the wooden
-            // sign at a different shape reflows the card instead of smearing it.
-            const float CardWidth = 520f;
-            const float ButtonWidth = 420f;
-            const float LogoHeight = 260f;
-            const float Gap = 30f;
-
-            Sprite wood = LoadSprite("panel_wood");
-            Sprite green = LoadSprite("button_green");
-
-            float cardH = CardWidth / Aspect(wood, 1.39f);
-            float buttonH = ButtonWidth / Aspect(green, 2.9f);
-
-            const float cardY = -25f;
-            float logoY = cardY + cardH * 0.5f + Gap + LogoHeight * 0.5f;
-            float buttonY = cardY - cardH * 0.5f - Gap - buttonH * 0.5f;
-
-            Sprite logo = LoadSprite("logo");
-            if (logo != null)
-            {
-                var img = NewImage("Logo", start.transform, logo, Color.white);
-                img.preserveAspect = true;
-                Anchor(img.rectTransform, Middle, new Vector2(0f, logoY), new Vector2(1000f, LogoHeight));
-            }
-            else
-            {
-                // Stand-in until logo.png exists; the layout is identical either way.
-                var word = NewText("Title", start.transform, "SHEEP CIRCLE", 118f,
-                                   new Color(1f, 0.97f, 0.87f));
-                word.fontStyle = FontStyles.Bold;
-                Anchor(word.rectTransform, Middle, new Vector2(0f, logoY), new Vector2(1400f, LogoHeight));
-            }
-
-            var card = NewImage("Card", start.transform, wood, new Color(1f, 1f, 1f, 0.97f));
-            Anchor(card.rectTransform, Middle, new Vector2(0f, cardY), new Vector2(CardWidth, cardH));
-
-            float inner = CardWidth - 70f;
-
-            var how = NewText("How", card.transform,
-                              "Dokun, sıradaki\nhayvan çembere girsin", 40f,
-                              new Color(1f, 0.97f, 0.90f));
-            how.fontStyle = FontStyles.Bold;
-            Anchor(how.rectTransform, Middle, new Vector2(0f, cardH * 0.22f), new Vector2(inner, 150f));
-
-            var warn = NewText("Warn", card.transform, "Çarpışırlarsa oyun biter", 34f,
-                               new Color(1f, 0.88f, 0.72f, 0.85f));
-            Anchor(warn.rectTransform, Middle, new Vector2(0f, -cardH * 0.02f), new Vector2(inner, 60f));
-
-            bestLine = NewText("StartBest", card.transform, "REKOR  0", 44f,
-                               new Color(1f, 0.83f, 0.35f));
-            bestLine.fontStyle = FontStyles.Bold;
-            Anchor(bestLine.rectTransform, Middle, new Vector2(0f, -cardH * 0.25f), new Vector2(inner, 70f));
-
-            var button = NewImage("PlayButton", start.transform, green, Color.white);
-            Anchor(button.rectTransform, Middle, new Vector2(0f, buttonY), new Vector2(ButtonWidth, buttonH));
-            playButton = button.rectTransform;
-            // MobileButton with idle pulse for the main CTA
-            var playMB = button.gameObject.AddComponent<MobileButton>();
-            SetMobileButtonDefaults(playMB, true);  // idlePulse = true
-
-            var label = NewText("Label", button.transform, "BASLA", 62f, Color.white);
-            label.fontStyle = FontStyles.Bold;
-            Anchor(label.rectTransform, Middle, new Vector2(0f, 2f), new Vector2(ButtonWidth - 40f, buttonH));
+            start.AddComponent<Image>();
 
             soundOn = LoadSprite("icon_sound_on");
             soundOff = LoadSprite("icon_sound_off");
@@ -633,7 +562,7 @@ namespace SheepCircle.EditorTools
         // ----------------------------------------------------------- helpers
 
         /// <summary>Configures a MobileButton component with sensible mobile defaults.</summary>
-        static void SetMobileButtonDefaults(MobileButton mb, bool withIdlePulse = false)
+        internal static void SetMobileButtonDefaults(MobileButton mb, bool withIdlePulse = false)
         {
             var so = new SerializedObject(mb);
             so.FindProperty("pressedScale").floatValue = 0.88f;

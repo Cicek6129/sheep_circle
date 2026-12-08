@@ -202,7 +202,26 @@ namespace SheepCircle
                             LoadLevel(clickedLevel);
                         }
                     }
+                    else if (hud.IsPointerOutsideLevelCard(pos))
+                    {
+                        // From the title there is no menu button to close it with.
+                        hud.HideLevelSelect();
+                    }
                     return; // Eat the tap if level select is open
+                }
+
+                if (waitingToStart && hud.IsPointerOverTitleSoundButton(pos))
+                {
+                    hud.TriggerButtonTap(hud.TitleSoundButton);
+                    hud.ToggleSound();
+                    return;
+                }
+
+                if (waitingToStart && hud.IsPointerOverLevelsButton(pos))
+                {
+                    hud.TriggerButtonTap(hud.LevelsButton);
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    return;
                 }
             }
 
@@ -235,9 +254,10 @@ namespace SheepCircle
             {
                 TickAnimals(dt);
 
-                if (AnyPressed(pointer))
+                // The level list sits over the title; its keys must not start a round.
+                if (!hud.IsLevelSelectActive && AnyPressed(pointer))
                 {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayTap();
+                    hud.TriggerButtonTap(hud.StartButton);
                     waitingToStart = false;
                     titleShown = true;
                     hud.HideStart();
@@ -277,14 +297,18 @@ namespace SheepCircle
                     Vector2 pos = pointer.position.ReadValue();
                     if (hud.IsPointerOverRetryButton(pos))
                     {
-                        // Trigger the retry button animation
-                        var retryBtn = hud.transform.Find("GameOver")?.Find("RetryButton");
-                        if (retryBtn != null)
-                        {
-                            var mb = retryBtn.GetComponent<MobileButton>();
-                            if (mb != null) mb.Tap();
-                        }
+                        hud.TriggerButtonTap(hud.RetryButton);
                         RestartLevel();
+                    }
+                    else if (hud.IsPointerOverGameOverLevelsButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.GameOverLevelsButton);
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    }
+                    else if (hud.IsPointerOverGameOverMenuButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.GameOverMenuButton);
+                        GoToTitle();
                     }
                 }
                 return;
@@ -755,9 +779,7 @@ namespace SheepCircle
 
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayCrash();
 
-                    // Invariant casing: the Turkish 'i' would otherwise become a
-                    // dotted capital that the default font atlas has no glyph for.
-                    EndGame($"{animals[i].Kind.displayName.ToUpperInvariant()} ile {animals[j].Kind.displayName.ToUpperInvariant()} TOSLADI!");
+                    EndGame(animals[i].Kind, animals[j].Kind);
                     return;
                 }
             }
@@ -816,7 +838,7 @@ namespace SheepCircle
 
         // ----------------------------------------------------------- game state
 
-        void EndGame(string reason)
+        void EndGame(AnimalKind a, AnimalKind b)
         {
             if (gameOver) return;
 
@@ -825,7 +847,37 @@ namespace SheepCircle
 
             int best = PlayerPrefs.GetInt(BestLevelKey, 0);
             hud.SetBest(best);
-            hud.ShowGameOver(reason, animalsPlaced);
+
+            string who = $"{Capitalised(SpokenName(a))} ile {SpokenName(b)} çarpıştı";
+            // The medallion shows whoever fell over; the shepherd has no such drawing.
+            Sprite victim = a.koSprite != null && !a.isShepherd ? a.koSprite
+                          : b.koSprite != null ? b.koSprite : a.koSprite;
+            hud.ShowGameOver(who, animalsPlaced, totalRegularToSend, currentLevel + 1, victim);
+        }
+
+        /// <summary>The kinds are named without Turkish letters in the scene
+        /// (Coban, Keci); the card spells them properly, in lower case.</summary>
+        static string SpokenName(AnimalKind kind)
+        {
+            switch (kind.displayName.ToLowerInvariant())
+            {
+                case "coban": return "çoban";
+                case "keci": return "keçi";
+                case "inek": return "inek";
+                default: return kind.displayName.ToLowerInvariant();
+            }
+        }
+
+        static string Capitalised(string word) =>
+            string.IsNullOrEmpty(word) ? word : word.Substring(0, 1).ToUpperInvariant() + word.Substring(1);
+
+        /// <summary>Back to the title screen, from the game-over card.</summary>
+        void GoToTitle()
+        {
+            gameOver = false;
+            waitingToStart = true;
+            hud.HideGameOver();
+            hud.ShowStart(PlayerPrefs.GetInt(BestLevelKey, 0));
         }
 
         void RestartLevel() => LoadLevel(currentLevel);

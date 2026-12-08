@@ -136,6 +136,15 @@ namespace SheepCircle.Editor
             var hud = Object.FindFirstObjectByType<HUD>();
             if (hud != null)
             {
+                // The title screen first, so the text pass below sees its labels.
+                if (!EditorApplication.isPlayingOrWillChangePlaymode)
+                {
+                    modified |= SheepCircle.EditorTools.TitleScreenSetup.Ensure(hud);
+                    modified |= SheepCircle.EditorTools.GameOverSetup.Ensure(hud);
+                    modified |= SheepCircle.EditorTools.WalkSetupHelper.Ensure(
+                        Object.FindFirstObjectByType<GameManager>());
+                }
+
                 var allTMPs = hud.GetComponentsInChildren<TextMeshProUGUI>(true);
                 foreach (var tmp in allTMPs)
                 {
@@ -286,21 +295,7 @@ namespace SheepCircle.Editor
                 }
             }
 
-            // 8. The title card is a touch game now: there is no road to click.
-            if (hud != null)
-            {
-                foreach (var tmp in hud.GetComponentsInChildren<TextMeshProUGUI>(true))
-                {
-                    const string how = "Dokun, sıradaki\nhayvan çembere girsin";
-                    if (tmp.name == "How" && tmp.text != how)
-                    {
-                        tmp.text = how;
-                        modified = true;
-                    }
-                }
-            }
-
-            // 9. The bunting and grass strips are 1024px art on a 1080px canvas. Tiled,
+            // 8. The bunting and grass strips are 1024px art on a 1080px canvas. Tiled,
             // they leave a gap at the seam and at the edge, because the art carries
             // about 10px of transparent margin on each side.
             if (hud != null)
@@ -322,7 +317,7 @@ namespace SheepCircle.Editor
         /// Stretches an edge strip a little wider than the screen, so the art's own
         /// margins fall outside it, at its natural proportions.
         /// </summary>
-        static bool FitEdgeStrip(Image img, bool top)
+        internal static bool FitEdgeStrip(Image img, bool top)
         {
             if (img.sprite == null) return false;
 

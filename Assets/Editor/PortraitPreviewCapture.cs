@@ -36,6 +36,10 @@ namespace SheepCircle.Editor
             new Step { time = 1.5f, action = "shot:1_title" },
             new Step { time = 2.0f, action = "tap" },
             new Step { time = 3.5f, action = "shot:2_game" },
+            // A quick burst, to see the walk cycle step from frame to frame.
+            new Step { time = 3.6f, action = "shot:2b_walk" },
+            new Step { time = 3.7f, action = "shot:2c_walk" },
+            new Step { time = 3.8f, action = "shot:2d_walk" },
             new Step { time = 4.0f, action = "tap" },
             new Step { time = 4.9f, action = "shot:3_released" },
             new Step { time = 5.2f, action = "tap" },
@@ -58,7 +62,32 @@ namespace SheepCircle.Editor
             // resumes here. isPlaying is still false while that reload happens.
             if (SessionState.GetBool(FlagKey, false))
                 EditorApplication.playModeStateChanged += OnEnteredPlayMode;
+
+            EditorApplication.delayCall += UsePortraitViewOnce;
+
+            // The reload can land in the middle of a play session; try again on stop.
+            EditorApplication.playModeStateChanged += change =>
+            {
+                if (change == PlayModeStateChange.EnteredEditMode) UsePortraitViewOnce();
+            };
         }
+
+        /// <summary>
+        /// The game is portrait only, but the editor shows it at whatever aspect the
+        /// Game view was left on, landscape by default. Switch it once per editor
+        /// session; after that the choice is left alone.
+        /// </summary>
+        static void UsePortraitViewOnce()
+        {
+            const string key = "SheepCircle.PortraitViewSet";
+            if (SessionState.GetBool(key, false) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+
+            SessionState.SetBool(key, true);
+            SetGameViewSize(1080, 1920);
+        }
+
+        [MenuItem("SheepCircle/Game Gorunumunu Dikey Yap")]
+        static void UsePortraitView() => SetGameViewSize(1080, 1920);
 
         static void OnEnteredPlayMode(PlayModeStateChange change)
         {
@@ -218,7 +247,9 @@ namespace SheepCircle.Editor
                 Type sizesType = editorAsm.GetType("UnityEditor.GameViewSizes");
                 Type singleton = typeof(ScriptableSingleton<>).MakeGenericType(sizesType);
                 object instance = singleton.GetProperty("instance", all).GetValue(null);
-                object group = sizesType.GetMethod("GetGroup", all).Invoke(instance, new object[] { 0 }); // Standalone
+                // The size list is per build platform, so ask for the active one.
+                object group = sizesType.GetProperty("currentGroup", all)?.GetValue(instance)
+                               ?? sizesType.GetMethod("GetGroup", all).Invoke(instance, new object[] { 0 });
                 Type groupType = group.GetType();
 
                 int count = (int)groupType.GetMethod("GetTotalCount", all).Invoke(group, null);

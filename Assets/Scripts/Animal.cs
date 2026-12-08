@@ -33,6 +33,10 @@ namespace SheepCircle
         [SerializeField] float baseExitSpeed = 3.4f;
         [SerializeField] float queueSlideSpeed = 3.2f;
 
+        [Header("Walk")]
+        [Tooltip("Ground covered by one full walk cycle, in body lengths.")]
+        [SerializeField] float strideBodyLengths = 1.6f;
+
         [Header("Shepherd")]
         [Tooltip("Gap between animals trailing behind the shepherd, in world units.")]
         [SerializeField] float herdSpacing = 0.6f;
@@ -98,6 +102,12 @@ namespace SheepCircle
         /// <summary>Once down, the animal stops being moved or turned by anything.</summary>
         bool knockedOut;
 
+        /// <summary>Where the animal was last drawn, and how far through its walk
+        /// cycle it is (0..1).</summary>
+        Vector2 drawnPos;
+        float walkPhase;
+        bool drawnOnce;
+
         // ----------------------------------------------------------- setup
 
         /// <summary>Set up the animal visuals from its kind definition.</summary>
@@ -107,6 +117,9 @@ namespace SheepCircle
             transform.localScale = Vector3.one * kind.size;
 
             body.sprite = kind.bodySprite;
+            drawnOnce = false;
+            // Out of step with each other, so a queue does not march in unison.
+            walkPhase = Random.value;
             body.color = kind.bodyColor;
 
             head.gameObject.SetActive(kind.showHead);
@@ -353,6 +366,33 @@ namespace SheepCircle
 
             // The shadow is a child, so it would otherwise inherit the spin.
             if (shadow != null) shadow.transform.rotation = Quaternion.identity;
+
+            Walk();
+        }
+
+        /// <summary>Steps through the walk cycle by the distance moved since the
+        /// last draw; standing still shows the plain standing sprite.</summary>
+        void Walk()
+        {
+            float moved = drawnOnce ? (pos - drawnPos).magnitude : 0f;
+            drawnPos = pos;
+            drawnOnce = true;
+
+            Sprite[] frames = Kind != null ? Kind.walkFrames : null;
+            if (frames == null || frames.Length == 0) return;
+
+            // A long jump is a teleport (spawn, herding snap), not a step.
+            if (moved < 0.0005f || moved > Kind.size * 2f)
+            {
+                body.sprite = Kind.bodySprite;
+                return;
+            }
+
+            float stride = Mathf.Max(0.05f, Kind.size * strideBodyLengths);
+            walkPhase = Mathf.Repeat(walkPhase + moved / stride, 1f);
+
+            Sprite frame = frames[Mathf.Min(frames.Length - 1, (int)(walkPhase * frames.Length))];
+            body.sprite = frame != null ? frame : Kind.bodySprite;
         }
     }
 }
