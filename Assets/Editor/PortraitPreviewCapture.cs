@@ -25,6 +25,8 @@ namespace SheepCircle.Editor
         const string CompleteKey = "SheepCircle.PreviewComplete";
         const string CrashKey = "SheepCircle.PreviewCrash";
         const string LevelsKey = "SheepCircle.PreviewLevels";
+        const string LevelKey = "SheepCircle.PreviewLevel";
+        const string TapsKey = "SheepCircle.PreviewTaps";
 
         static string RequestPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_request.txt");
         static string LogPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_log.txt");
@@ -58,6 +60,10 @@ namespace SheepCircle.Editor
         static float startTime;
         static int nextStep;
         static bool releasePending;
+        static List<float> autoTaps;
+        static float levelLoadedAt = -1f;
+        static int autoTapIndex;
+        static float autoDoneAt = -1f;
         static bool running;
 
         static PortraitPreviewCapture()
@@ -127,6 +133,16 @@ namespace SheepCircle.Editor
                 SessionState.SetString(CrashKey, crash != null ? crash.Trim().Substring(6) : "");
                 // "levels": open the level select.
                 SessionState.SetBool(LevelsKey, Array.Exists(lines, l => l.Trim() == "levels"));
+                // "level=5": play that level (1-based) instead of the first.
+                string level = Array.Find(lines, l => l.Trim().StartsWith("level="));
+                int levelNumber = 0;
+                if (level != null) int.TryParse(level.Trim().Substring(6), out levelNumber);
+                SessionState.SetInt(LevelKey, levelNumber);
+                // "taps=0.5,1.9,...": release at these game times after the level
+                // loads (ArtSource/level_solver.py prints them), instead of the
+                // fixed taps; then report whether the level was cleared.
+                string taps = Array.Find(lines, l => l.Trim().StartsWith("taps="));
+                SessionState.SetString(TapsKey, taps != null ? taps.Trim().Substring(5) : "");
                 File.Delete(RequestPath);
                 if (string.IsNullOrEmpty(outDir)) { Log("request had no output folder"); return; }
 
@@ -160,6 +176,14 @@ namespace SheepCircle.Editor
             nextStep = 0;
             releasePending = false;
             startTime = Time.realtimeSinceStartup;
+            autoTaps = new List<float>();
+            foreach (string part in SessionState.GetString(TapsKey, "").Split(','))
+                if (float.TryParse(part, System.Globalization.NumberStyles.Float,
+                                   System.Globalization.CultureInfo.InvariantCulture, out float v))
+                    autoTaps.Add(v);
+            levelLoadedAt = -1f;
+            autoTapIndex = 0;
+            autoDoneAt = -1f;
 
             // Synthetic pointer events are dropped unless the Game view has focus,
             // which it does not when nobody is looking at the editor.
@@ -209,6 +233,12 @@ namespace SheepCircle.Editor
                 SendMouse(false);
             }
 
+            if (levelLoadedAt >= 0f && autoTaps.Count > 0)
+            {
+                AutoPlay();
+                return;
+            }
+
             if (nextStep >= steps.Count) return;
 
             float t = Time.realtimeSinceStartup - startTime;
@@ -239,6 +269,19 @@ namespace SheepCircle.Editor
                         themes.Apply(theme);
                         Log($"t={t:0.0} theme {theme}");
                     }
+                    int levelNumber = SessionState.GetInt(LevelKey, 0);
+                    if (levelNumber > 0)
+                    {
+                        var gm = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+                        typeof(GameManager).GetMethod("LoadLevel", BindingFlags.Instance | BindingFlags.NonPublic)
+                            ?.Invoke(gm, new object[] { levelNumber - 1 });
+                        Log($"t={t:0.0} level {levelNumber}");
+                        if (autoTaps.Count > 0)
+                        {
+                            levelLoadedAt = Time.time;
+                            Log($"autoplay: {autoTaps.Count} taps");
+                        }
+                    }
                     if (SessionState.GetBool(CompleteKey, false)) ForceLevelComplete();
                     string crash = SessionState.GetString(CrashKey, "");
                     if (crash.Length > 0) ForceCrash(crash);
@@ -259,6 +302,38 @@ namespace SheepCircle.Editor
             {
                 Log("step failed: " + e);
             }
+        }
+
+        /// <summary>Taps on schedule, then reports how the level ended.</summary>
+        static void AutoPlay()
+        {
+            var gm = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            if (gm == null) return;
+            const BindingFlags f = BindingFlags.Instance | BindingFlags.NonPublic;
+            Type type = typeof(GameManager);
+            float g = Time.time - levelLoadedAt;
+
+            bool over = (bool)type.GetField("gameOver", f).GetValue(gm);
+            bool cleared = (bool)type.GetField("levelComplete", f).GetValue(gm);
+            int placed = (int)type.GetField("animalsPlaced", f).GetValue(gm);
+            if (over || cleared || (autoDoneAt >= 0f && Time.time - autoDoneAt > 5f))
+            {
+                string path = Path.Combine(SessionState.GetString(OutDirKey, ""), "5_autoplay.png");
+                ScreenCapture.CaptureScreenshot(path);
+                Log($"autoplay result at {g:0.00}s: {(cleared ? "CLEARED" : over ? "CRASHED" : "stuck")}, placed {placed}");
+                autoTaps.Clear();
+                EditorApplication.delayCall += () => EditorApplication.isPlaying = false;
+                return;
+            }
+
+            while (autoTapIndex < autoTaps.Count && g >= autoTaps[autoTapIndex])
+            {
+                float cooldown = (float)type.GetField("cooldownTimer", f).GetValue(gm);
+                type.GetMethod("TryRelease", f).Invoke(gm, null);
+                Log($"autoplay tap {autoTapIndex + 1} at {g:0.00}s (planned {autoTaps[autoTapIndex]:0.00}, cooldown {cooldown:0.00})");
+                autoTapIndex++;
+            }
+            if (autoTapIndex == autoTaps.Count && autoDoneAt < 0f) autoDoneAt = Time.time;
         }
 
         /// <summary>Clears the current level as if every animal got through, two of them perfectly.</summary>

@@ -31,55 +31,16 @@ namespace SheepCircle
         [SerializeField] AnimalKind[] kinds;
 
         [Header("Levels")]
-        [Tooltip("Hand-authored levels. Beyond these the game generates levels procedurally.")]
-        [SerializeField] LevelData[] levels = new LevelData[]
-        {
-            // Level 1: 4 on ring (2 close, 2 far apart), 8 in queue
-            new LevelData { 
-                ringSpeed = 35f, 
-                explicitInitialAnimals = new string[] { "Tavuk", "Koyun", "Koyun", "Inek" },
-                explicitInitialAngles  = new float[]   { 0f, 25f, 160f, 220f },
-                explicitQueueAnimals = new string[] { "Koyun", "Inek", "Koyun", "Tavuk", "Keci", "Koyun", "Tavuk", "Coban" } 
-            },
-            // Level 2: 5 on ring (3 clustered at top, 2 spread at bottom), 9 in queue
-            new LevelData { 
-                ringSpeed = 40f, 
-                explicitInitialAnimals = new string[] { "Keci", "Koyun", "Inek", "Tavuk", "Keci" },
-                explicitInitialAngles  = new float[]   { 0f, 30f, 55f, 180f, 270f },
-                explicitQueueAnimals = new string[] { "Inek", "Koyun", "Keci", "Coban", "Tavuk", "Inek", "Koyun", "Keci", "Tavuk" } 
-            },
-            // Level 3: 6 on ring (2 pairs close + 2 loners), 10 in queue
-            new LevelData { 
-                ringSpeed = 45f, 
-                explicitInitialAnimals = new string[] { "Inek", "Tavuk", "Koyun", "Koyun", "Keci", "Inek" },
-                explicitInitialAngles  = new float[]   { 10f, 35f, 120f, 150f, 240f, 310f },
-                explicitQueueAnimals = new string[] { "Koyun", "Keci", "Tavuk", "Koyun", "Coban", "Inek", "Tavuk", "Keci", "Koyun", "Inek" } 
-            },
-            // Level 4: 7 on ring (4 clustered + 3 spread), 11 in queue
-            new LevelData { 
-                ringSpeed = 50f, 
-                explicitInitialAnimals = new string[] { "Tavuk", "Keci", "Inek", "Koyun", "Tavuk", "Keci", "Koyun" },
-                explicitInitialAngles  = new float[]   { 0f, 22f, 50f, 80f, 170f, 250f, 320f },
-                explicitQueueAnimals = new string[] { "Inek", "Koyun", "Coban", "Keci", "Tavuk", "Inek", "Koyun", "Keci", "Tavuk", "Koyun", "Inek" } 
-            },
-            // Level 5: 8 on ring (3 tight group + 2 pair + 3 spread), 12 in queue
-            new LevelData { 
-                ringSpeed = 55f, 
-                explicitInitialAnimals = new string[] { "Koyun", "Inek", "Keci", "Tavuk", "Koyun", "Inek", "Keci", "Tavuk" },
-                explicitInitialAngles  = new float[]   { 5f, 28f, 55f, 130f, 155f, 210f, 280f, 340f },
-                explicitQueueAnimals = new string[] { "Tavuk", "Keci", "Inek", "Koyun", "Coban", "Tavuk", "Keci", "Inek", "Koyun", "Tavuk", "Keci", "Inek" } 
-            },
-            new LevelData { initialAnimalCount = 9, animalsToSend = 8, ringSpeed = 60f, allowShepherd = true },
-            new LevelData { initialAnimalCount = 10, animalsToSend = 8, ringSpeed = 65f, allowShepherd = true },
-        };
+        [Tooltip("Hand-authored levels, from LevelBook. Beyond these the last few repeat, faster.")]
+        [SerializeField] LevelData[] levels = LevelBook.Levels();
+        [Tooltip("The LevelBook version the levels above were copied from.")]
+        [SerializeField, HideInInspector] int levelBookVersion;
 
         [Header("Rules")]
         [SerializeField] int maxQueuePerLane = 4;
         [SerializeField] float releaseCooldown = 0.34f;
         [SerializeField] float restartDelay = 0.6f;
         [SerializeField] float levelCompleteDelay = 1.5f;
-        [Tooltip("Minimum level index (0-based) before a shepherd can appear.")]
-        [SerializeField] int shepherdMinLevel = 0;
 
         const string BestLevelKey = "SheepCircle.BestLevel";
 
@@ -114,16 +75,20 @@ namespace SheepCircle
         LevelData GetLevelData(int level)
         {
             if (levels != null && level < levels.Length) return levels[level];
-
-            // Procedural generation beyond hand-authored levels.
-            return new LevelData
-            {
-                initialAnimalCount = Mathf.Min(18, 6 + level),
-                animalsToSend = Mathf.Min(14, 4 + level),
-                ringSpeed = Mathf.Min(120f, 35f + level * 6f),
-                allowShepherd = level >= shepherdMinLevel
-            };
+            if (levels == null || levels.Length == 0) levels = LevelBook.Levels();
+            return LevelBook.Endless(levels, level);
         }
+
+#if UNITY_EDITOR
+        public int LevelBookVersion => levelBookVersion;
+
+        /// <summary>Editor setup: replace the scene's levels with the book's.</summary>
+        public void CopyLevelBook()
+        {
+            levels = LevelBook.Levels();
+            levelBookVersion = LevelBook.Version;
+        }
+#endif
 
         // ----------------------------------------------------------- lifecycle
 

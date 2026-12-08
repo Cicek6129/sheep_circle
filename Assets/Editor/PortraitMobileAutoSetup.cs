@@ -150,6 +150,8 @@ namespace SheepCircle.Editor
                         Object.FindFirstObjectByType<AudioManager>());
                     modified |= SheepCircle.EditorTools.LevelCompleteSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.FontSetup.Ensure(hud);
+                    modified |= SheepCircle.EditorTools.LevelBookSetup.Ensure(
+                        Object.FindFirstObjectByType<GameManager>());
                 }
 
                 var allTMPs = hud.GetComponentsInChildren<TextMeshProUGUI>(true);

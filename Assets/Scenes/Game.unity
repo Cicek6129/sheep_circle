@@ -12808,170 +12808,407 @@ MonoBehaviour:
     ringSpeedMul: 1
     extraLaps: 0
   levels:
-  - initialAnimalCount: 6
+  - initialAnimalCount: 3
     animalsToSend: 6
     ringSpeed: 35
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Koyun
+    - Tavuk
+    - Koyun
+    explicitInitialAngles:
+    - 7
+    - 113
+    - 243
+    explicitQueueAnimals:
+    - Tavuk
+    - Koyun
+    - Koyun
+    - Koyun
+  - initialAnimalCount: 4
+    animalsToSend: 6
+    ringSpeed: 38
     allowShepherd: 0
     explicitInitialAnimals:
     - Tavuk
     - Koyun
     - Koyun
-    - Inek
+    - Koyun
     explicitInitialAngles:
-    - 0
-    - 25
-    - 160
-    - 220
+    - 78
+    - 194
+    - 303
+    - 356
     explicitQueueAnimals:
     - Koyun
-    - Inek
     - Koyun
-    - Tavuk
+    - Koyun
     - Keci
     - Koyun
-    - Tavuk
-    - Coban
-  - initialAnimalCount: 6
+  - initialAnimalCount: 4
     animalsToSend: 6
     ringSpeed: 40
     allowShepherd: 0
     explicitInitialAnimals:
     - Keci
     - Koyun
-    - Inek
-    - Tavuk
     - Keci
+    - Koyun
     explicitInitialAngles:
-    - 0
-    - 30
-    - 55
-    - 180
-    - 270
+    - 132
+    - 164
+    - 195
+    - 316
     explicitQueueAnimals:
-    - Inek
-    - Koyun
     - Keci
+    - Keci
+    - Koyun
+    - Koyun
+    - Koyun
     - Coban
-    - Tavuk
+  - initialAnimalCount: 5
+    animalsToSend: 6
+    ringSpeed: 42
+    allowShepherd: 0
+    explicitInitialAnimals:
     - Inek
+    - Tavuk
+    - Keci
+    - Keci
     - Koyun
+    explicitInitialAngles:
+    - 145
+    - 190
+    - 211
+    - 305
+    - 357
+    explicitQueueAnimals:
+    - Tavuk
+    - Tavuk
     - Keci
     - Tavuk
-  - initialAnimalCount: 6
+    - Keci
+    - Inek
+  - initialAnimalCount: 5
     animalsToSend: 6
     ringSpeed: 45
     allowShepherd: 0
     explicitInitialAnimals:
     - Inek
+    - Koyun
     - Tavuk
-    - Koyun
-    - Koyun
+    - Tavuk
     - Keci
-    - Inek
     explicitInitialAngles:
-    - 10
-    - 35
-    - 120
-    - 150
-    - 240
-    - 310
+    - 24
+    - 155
+    - 216
+    - 303
+    - 322
     explicitQueueAnimals:
     - Koyun
-    - Keci
     - Tavuk
     - Koyun
+    - Inek
     - Coban
-    - Inek
-    - Tavuk
-    - Keci
     - Koyun
-    - Inek
+    - Tavuk
   - initialAnimalCount: 6
     animalsToSend: 6
-    ringSpeed: 50
+    ringSpeed: 47
     allowShepherd: 0
     explicitInitialAnimals:
     - Tavuk
-    - Keci
     - Inek
-    - Koyun
     - Tavuk
-    - Keci
-    - Koyun
+    - Inek
+    - Tavuk
+    - Inek
     explicitInitialAngles:
-    - 0
-    - 22
-    - 50
-    - 80
-    - 170
-    - 250
-    - 320
+    - 119
+    - 193
+    - 249
+    - 304
+    - 334
+    - 360
     explicitQueueAnimals:
-    - Inek
-    - Koyun
-    - Coban
-    - Keci
     - Tavuk
     - Inek
-    - Koyun
-    - Keci
     - Tavuk
     - Koyun
-    - Inek
+    - Keci
+    - Koyun
   - initialAnimalCount: 6
     animalsToSend: 6
-    ringSpeed: 55
+    ringSpeed: 49
     allowShepherd: 0
     explicitInitialAnimals:
     - Koyun
+    - Koyun
+    - Koyun
     - Inek
     - Keci
     - Tavuk
+    explicitInitialAngles:
+    - 7
+    - 75
+    - 113
+    - 225
+    - 316
+    - 342
+    explicitQueueAnimals:
     - Koyun
-    - Inek
+    - Keci
+    - Coban
+    - Koyun
+    - Keci
+    - Koyun
+    - Tavuk
+    - Keci
+  - initialAnimalCount: 7
+    animalsToSend: 6
+    ringSpeed: 51
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Koyun
+    - Keci
+    - Keci
+    - Koyun
+    - Koyun
     - Keci
     - Tavuk
     explicitInitialAngles:
     - 5
-    - 28
+    - 112
+    - 137
+    - 183
+    - 242
+    - 295
+    - 341
+    explicitQueueAnimals:
+    - Tavuk
+    - Inek
+    - Tavuk
+    - Keci
+    - Koyun
+    - Tavuk
+  - initialAnimalCount: 6
+    animalsToSend: 6
+    ringSpeed: 53
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Keci
+    - Tavuk
+    - Keci
+    - Tavuk
+    - Keci
+    - Koyun
+    explicitInitialAngles:
+    - 16
+    - 121
+    - 147
+    - 181
+    - 208
+    - 347
+    explicitQueueAnimals:
+    - Keci
+    - Tavuk
+    - Koyun
+    - Inek
+    - Tavuk
+    - Coban
+    - Keci
+    - Keci
+    - Keci
+  - initialAnimalCount: 7
+    animalsToSend: 6
+    ringSpeed: 55
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Keci
+    - Tavuk
+    - Keci
+    - Keci
+    - Inek
+    - Koyun
+    - Koyun
+    explicitInitialAngles:
+    - 17
+    - 40
+    - 95
+    - 158
+    - 198
+    - 244
+    - 290
+    explicitQueueAnimals:
+    - Tavuk
+    - Tavuk
+    - Coban
+    - Koyun
+    - Tavuk
+    - Keci
+    - Tavuk
+    - Tavuk
+    - Koyun
+  - initialAnimalCount: 7
+    animalsToSend: 6
+    ringSpeed: 57
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Keci
+    - Tavuk
+    - Koyun
+    - Tavuk
+    - Koyun
+    - Koyun
+    - Koyun
+    explicitInitialAngles:
     - 55
-    - 130
-    - 155
+    - 72
+    - 98
+    - 200
+    - 232
+    - 319
+    - 350
+    explicitQueueAnimals:
+    - Keci
+    - Keci
+    - Tavuk
+    - Tavuk
+    - Koyun
+    - Tavuk
+    - Tavuk
+  - initialAnimalCount: 7
+    animalsToSend: 6
+    ringSpeed: 59
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Inek
+    - Inek
+    - Tavuk
+    - Keci
+    - Keci
+    - Koyun
+    - Tavuk
+    explicitInitialAngles:
+    - 36
+    - 65
+    - 93
+    - 162
+    - 182
     - 210
-    - 280
-    - 340
+    - 238
+    explicitQueueAnimals:
+    - Koyun
+    - Tavuk
+    - Coban
+    - Tavuk
+    - Tavuk
+    - Koyun
+    - Koyun
+    - Koyun
+    - Tavuk
+  - initialAnimalCount: 8
+    animalsToSend: 6
+    ringSpeed: 61
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Keci
+    - Koyun
+    - Keci
+    - Keci
+    - Koyun
+    - Koyun
+    - Inek
+    - Koyun
+    explicitInitialAngles:
+    - 26
+    - 70
+    - 100
+    - 129
+    - 152
+    - 205
+    - 236
+    - 355
     explicitQueueAnimals:
     - Tavuk
     - Keci
+    - Koyun
+    - Coban
+    - Koyun
+    - Tavuk
+    - Koyun
+    - Tavuk
+  - initialAnimalCount: 8
+    animalsToSend: 6
+    ringSpeed: 63
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Keci
+    - Koyun
+    - Tavuk
+    - Tavuk
+    - Inek
+    - Tavuk
+    - Tavuk
+    - Keci
+    explicitInitialAngles:
+    - 16
+    - 38
+    - 69
+    - 92
+    - 119
+    - 248
+    - 339
+    - 356
+    explicitQueueAnimals:
+    - Koyun
     - Inek
     - Koyun
+    - Tavuk
+    - Tavuk
+    - Coban
+    - Koyun
+    - Keci
+    - Tavuk
+  - initialAnimalCount: 8
+    animalsToSend: 6
+    ringSpeed: 65
+    allowShepherd: 0
+    explicitInitialAnimals:
+    - Inek
+    - Keci
+    - Inek
+    - Inek
+    - Keci
+    - Koyun
+    - Tavuk
+    - Tavuk
+    explicitInitialAngles:
+    - 10
+    - 41
+    - 101
+    - 134
+    - 229
+    - 291
+    - 319
+    - 340
+    explicitQueueAnimals:
+    - Koyun
+    - Tavuk
+    - Tavuk
+    - Coban
+    - Koyun
+    - Keci
+    - Tavuk
     - Coban
     - Tavuk
     - Keci
-    - Inek
-    - Koyun
-    - Tavuk
-    - Keci
-    - Inek
-  - initialAnimalCount: 9
-    animalsToSend: 8
-    ringSpeed: 60
-    allowShepherd: 1
-    explicitInitialAnimals: []
-    explicitInitialAngles: []
-    explicitQueueAnimals: []
-  - initialAnimalCount: 10
-    animalsToSend: 8
-    ringSpeed: 65
-    allowShepherd: 1
-    explicitInitialAnimals: []
-    explicitInitialAngles: []
-    explicitQueueAnimals: []
+  levelBookVersion: 2
   maxQueuePerLane: 3
   releaseCooldown: 0.34
   restartDelay: 0.6
   levelCompleteDelay: 1.5
-  shepherdMinLevel: 0
 --- !u!4 &1217245143
 Transform:
   m_ObjectHideFlags: 0
