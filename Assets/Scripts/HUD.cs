@@ -23,6 +23,14 @@ namespace SheepCircle
         [Tooltip("The next-level button on the level-complete screen.")]
         [SerializeField] RectTransform nextLevelButton;
 
+        [Header("Game Over Card")]
+        [SerializeField] TMP_Text gameOverPlaced;
+        [SerializeField] TMP_Text gameOverLevel;
+        [Tooltip("The knocked-out animal shown in the medallion.")]
+        [SerializeField] UnityEngine.UI.Image gameOverVictim;
+        [SerializeField] RectTransform gameOverLevelsButton;
+        [SerializeField] RectTransform gameOverMenuButton;
+
         [Header("Title")]
         [Tooltip("Score, best and the control hint. Hidden while the title card " +
                  "is up, or they read through it and collide with the logo.")]
@@ -30,6 +38,13 @@ namespace SheepCircle
         [SerializeField] GameObject startPanel;
         [SerializeField] RectTransform startButton;
         [SerializeField] TMP_Text startBestText;
+        [Tooltip("Opens level select from the title screen.")]
+        [SerializeField] RectTransform levelsButton;
+        [Tooltip("The title screen's own sound button; the in-game one is hidden there.")]
+        [SerializeField] RectTransform titleSoundButton;
+        [SerializeField] UnityEngine.UI.Image titleSoundIcon;
+        [SerializeField] Sprite titleSoundOnSprite;
+        [SerializeField] Sprite titleSoundOffSprite;
 
         [Header("Sound")]
         [SerializeField] UnityEngine.UI.Image soundButtonImage;
@@ -48,6 +63,15 @@ namespace SheepCircle
         [Tooltip("Stars shown on the level-complete panel.")]
         [SerializeField] UnityEngine.UI.Image[] stars;
 
+        [Header("Level Complete Card")]
+        [SerializeField] TMP_Text levelCompletePlaced;
+        [SerializeField] TMP_Text levelCompletePerfect;
+        [SerializeField] RectTransform levelCompleteReplayButton;
+        [SerializeField] RectTransform levelCompleteLevelsButton;
+        [SerializeField] RectTransform levelCompleteMenuButton;
+
+        static readonly Color StarOff = new Color(0.42f, 0.38f, 0.36f, 0.85f);
+
         void Update()
         {
             // The start button's idle pulse is now handled by MobileButton.
@@ -60,18 +84,42 @@ namespace SheepCircle
 
             startPanel.SetActive(true);
             if (playHud != null) playHud.SetActive(false);
-            if (startBestText != null) startBestText.text = $"REKOR  {best}";
+            SetInGameButtons(false);
+            if (startBestText != null) startBestText.text = $"REKOR {best}";
             UpdateSoundIcon();
         }
 
         public void HideStart()
         {
             if (playHud != null) playHud.SetActive(true);
+            SetInGameButtons(true);
             if (startPanel == null) return;
 
             startPanel.SetActive(false);
             if (startButton != null) startButton.localScale = Vector3.one;
         }
+
+        public RectTransform StartButton => startButton;
+        public RectTransform LevelsButton => levelsButton;
+        public RectTransform TitleSoundButton => titleSoundButton;
+
+        bool IsTitleUp =>startPanel != null && startPanel.activeInHierarchy;
+
+        /// <summary>The corner menu and sound buttons belong to play; the title
+        /// screen carries its own pair at the bottom.</summary>
+        void SetInGameButtons(bool visible)
+        {
+            if (menuButtonImage != null) menuButtonImage.gameObject.SetActive(visible);
+            if (soundButtonImage != null) soundButtonImage.gameObject.SetActive(visible);
+        }
+
+        public bool IsPointerOverLevelsButton(Vector2 screenPos) => IsTitleUp && Contains(levelsButton, screenPos);
+
+        public bool IsPointerOverTitleSoundButton(Vector2 screenPos) => IsTitleUp && Contains(titleSoundButton, screenPos);
+
+        static bool Contains(RectTransform rect, Vector2 screenPos) =>
+            rect != null && rect.gameObject.activeInHierarchy &&
+            RectTransformUtility.RectangleContainsScreenPoint(rect, screenPos, null);
 
         public void SetScore(int score) => scoreText.text = score.ToString();
 
@@ -81,7 +129,7 @@ namespace SheepCircle
 
         public void SetLevel(int level)
         {
-            if (levelText != null) levelText.text = $"LEVEL {level}";
+            if (levelText != null) levelText.text = $"SEVİYE {level}";
         }
 
         public void SetProgress(int placed, int total)
@@ -89,20 +137,28 @@ namespace SheepCircle
             if (progressText != null) progressText.text = $"{placed} / {total}";
         }
 
-        public void ShowLevelComplete(int level, int earnedStars)
+        /// <param name="perfects">Animals slotted in with a perfect gap.</param>
+        public void ShowLevelComplete(int level, int earnedStars, int placed, int total, int perfects)
         {
             if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
-            if (levelCompleteTitle != null) levelCompleteTitle.text = $"LEVEL {level} TAMAMLANDI!";
-            
+            // Like the game-over card, it carries its own numbers and ways on.
+            SetInGameButtons(false);
+            if (playHud != null) playHud.SetActive(false);
+
+            if (levelCompleteTitle != null) levelCompleteTitle.text = $"Seviye {level} tamamlandı";
+            if (levelCompletePlaced != null) levelCompletePlaced.text = $"{placed} / {total}";
+            if (levelCompletePerfect != null) levelCompletePerfect.text = perfects.ToString();
+
             if (stars != null)
             {
                 for (int i = 0; i < stars.Length; i++)
                 {
-                    if (stars[i] != null)
-                    {
-                        // Gold if earned, dark grey if empty
-                        stars[i].color = (i < earnedStars) ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.8f);
-                    }
+                    if (stars[i] == null) continue;
+                    bool earned = i < earnedStars;
+                    stars[i].color = earned ? Color.white : StarOff;
+                    // Earned stars pop in one after another; the others just sit there.
+                    stars[i].rectTransform.localScale = earned ? Vector3.zero : Vector3.one;
+                    if (earned) StartCoroutine(PopStar(stars[i].rectTransform, 0.25f + 0.22f * i));
                 }
             }
 
@@ -110,8 +166,25 @@ namespace SheepCircle
                 StartCoroutine(AnimatePanelIn(levelCompleteCanvasGroup, levelCompletePanel.GetComponent<RectTransform>()));
         }
 
+        IEnumerator PopStar(RectTransform star, float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            const float duration = 0.35f;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float k = t / duration;
+                // Overshoot to 1.25, settle back to 1.
+                float scale = k < 0.6f ? Mathf.Lerp(0f, 1.25f, k / 0.6f) : Mathf.Lerp(1.25f, 1f, (k - 0.6f) / 0.4f);
+                if (star == null) yield break;
+                star.localScale = Vector3.one * scale;
+                yield return null;
+            }
+            if (star != null) star.localScale = Vector3.one;
+        }
+
         public void HideLevelComplete()
         {
+            bool wasUp = IsLevelCompleteUp;
             if (levelCompleteCanvasGroup != null)
             {
                 levelCompleteCanvasGroup.alpha = 0f;
@@ -119,7 +192,26 @@ namespace SheepCircle
                 levelCompleteCanvasGroup.blocksRaycasts = false;
             }
             if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
+            if (!wasUp || IsTitleUp) return;
+            SetInGameButtons(true);
+            if (playHud != null) playHud.SetActive(true);
         }
+
+        bool IsLevelCompleteUp => levelCompletePanel != null && levelCompletePanel.activeInHierarchy;
+
+        public RectTransform NextLevelButton => nextLevelButton;
+        public RectTransform LevelCompleteReplayButton => levelCompleteReplayButton;
+        public RectTransform LevelCompleteLevelsButton => levelCompleteLevelsButton;
+        public RectTransform LevelCompleteMenuButton => levelCompleteMenuButton;
+
+        public bool IsPointerOverLevelCompleteReplayButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteReplayButton, screenPos);
+
+        public bool IsPointerOverLevelCompleteLevelsButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteLevelsButton, screenPos);
+
+        public bool IsPointerOverLevelCompleteMenuButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteMenuButton, screenPos);
 
         // ----------------------------------------------------------- game over
 
@@ -132,13 +224,25 @@ namespace SheepCircle
                 gameOverCanvasGroup.blocksRaycasts = false;
             }
             gameOverPanel.SetActive(false);
+            if (IsTitleUp) return;
+            SetInGameButtons(true);
+            if (playHud != null) playHud.SetActive(true);
         }
 
-        public void ShowGameOver(string reason, int placed)
+        /// <param name="who">Who crashed, e.g. "Çoban ile tavuk çarpıştı".</param>
+        /// <param name="victim">Knocked-out sprite for the medallion; null keeps the current one.</param>
+        public void ShowGameOver(string who, int placed, int total, int level, Sprite victim)
         {
             gameOverPanel.SetActive(true);
-            gameOverTitle.text = reason;
-            gameOverBody.text = $"{placed} hayvan yerlesti";
+            // The card carries its own numbers and ways out; the play HUD and the
+            // corner buttons would only show through the veil around it.
+            SetInGameButtons(false);
+            if (playHud != null) playHud.SetActive(false);
+
+            gameOverBody.text = who;
+            if (gameOverPlaced != null) gameOverPlaced.text = $"{placed} / {total}";
+            if (gameOverLevel != null) gameOverLevel.text = level.ToString();
+            if (gameOverVictim != null && victim != null) gameOverVictim.sprite = victim;
 
             if (gameOverCanvasGroup != null)
                 StartCoroutine(AnimatePanelIn(gameOverCanvasGroup, gameOverPanel.GetComponent<RectTransform>()));
@@ -161,10 +265,13 @@ namespace SheepCircle
 
         public void UpdateSoundIcon()
         {
-            if (soundButtonImage != null && AudioManager.Instance != null)
-            {
-                soundButtonImage.sprite = AudioManager.Instance.IsMuted ? soundOffSprite : soundOnSprite;
-            }
+            if (AudioManager.Instance == null) return;
+
+            bool muted = AudioManager.Instance.IsMuted;
+            if (soundButtonImage != null)
+                soundButtonImage.sprite = muted ? soundOffSprite : soundOnSprite;
+            if (titleSoundIcon != null)
+                titleSoundIcon.sprite = muted ? titleSoundOffSprite : titleSoundOnSprite;
         }
 
         // ----------------------------------------------------------- level select
@@ -176,6 +283,16 @@ namespace SheepCircle
         [SerializeField] TMP_Text[] levelButtonTexts;
         [SerializeField] Color unlockedColor = Color.white;
         [SerializeField] Color lockedColor = new Color(0.3f, 0.3f, 0.3f, 0.8f);
+        [Tooltip("Painted tiles; when set they replace the tint above.")]
+        [SerializeField] Sprite levelOpenSprite;
+        [SerializeField] Sprite levelLockedSprite;
+        [SerializeField] Material levelOpenText;
+        [SerializeField] Material levelLockedText;
+        [SerializeField] Color levelOpenTextColor = new Color32(0xff, 0xf8, 0xdc, 0xff);
+        [SerializeField] Color levelLockedTextColor = new Color32(0xf0, 0xd4, 0xa5, 0xff);
+        [Tooltip("Three per level, left to right: the stars that level earned.")]
+        [SerializeField] UnityEngine.UI.Image[] levelStars;
+        [SerializeField] float levelStarSpacing = 35.5f;
 
         public bool IsLevelSelectActive => levelSelectPanel != null && levelSelectPanel.activeInHierarchy;
 
@@ -187,9 +304,15 @@ namespace SheepCircle
             
             if (levelButtonImages != null && levelButtonTexts != null)
             {
+                bool painted = levelOpenSprite != null && levelLockedSprite != null;
                 for (int i = 0; i < levelButtonImages.Length; i++)
                 {
                     bool unlocked = i <= bestLevel;
+                    if (painted)
+                    {
+                        ShowLevelTile(i, unlocked, unlocked ? LevelProgress.StarsFor(i, bestLevel) : 0);
+                        continue;
+                    }
                     if (levelButtonImages[i] != null)
                         levelButtonImages[i].color = unlocked ? unlockedColor : lockedColor;
                     if (levelButtonTexts[i] != null)
@@ -198,11 +321,48 @@ namespace SheepCircle
             }
         }
 
+        /// <summary>A green tile with its stars, or a wooden one with a lock.</summary>
+        void ShowLevelTile(int i, bool unlocked, int stars)
+        {
+            if (levelButtonImages[i] != null)
+            {
+                levelButtonImages[i].sprite = unlocked ? levelOpenSprite : levelLockedSprite;
+                levelButtonImages[i].color = Color.white;
+            }
+            if (i < levelButtonTexts.Length && levelButtonTexts[i] != null)
+            {
+                TMP_Text t = levelButtonTexts[i];
+                Material m = unlocked ? levelOpenText : levelLockedText;
+                if (m != null) t.fontSharedMaterial = m;
+                t.color = unlocked ? levelOpenTextColor : levelLockedTextColor;
+            }
+            if (levelStars == null) return;
+            for (int k = 0; k < 3; k++)
+            {
+                int s = i * 3 + k;
+                if (s >= levelStars.Length || levelStars[s] == null) continue;
+                RectTransform star = levelStars[s].rectTransform;
+                bool on = k < stars;
+                star.gameObject.SetActive(on);
+                if (on)
+                    star.anchoredPosition = new Vector2((k - (stars - 1) / 2f) * levelStarSpacing,
+                                                        star.anchoredPosition.y);
+            }
+        }
+
         public void HideLevelSelect()
         {
             if (levelSelectPanel == null) return;
             levelSelectPanel.SetActive(false);
-            if (playHud != null && !startPanel.activeInHierarchy) playHud.SetActive(true);
+            if (playHud != null && !IsTitleUp && !IsGameOverUp && !IsLevelCompleteUp) playHud.SetActive(true);
+        }
+
+        /// <summary>True for a tap on the dimmed backdrop, outside the level card.</summary>
+        public bool IsPointerOutsideLevelCard(Vector2 screenPos)
+        {
+            if (!IsLevelSelectActive) return false;
+            var card = levelSelectPanel.transform.Find("Card") as RectTransform;
+            return card != null && !RectTransformUtility.RectangleContainsScreenPoint(card, screenPos, null);
         }
 
         public bool IsPointerOverMenuButton(Vector2 screenPos)
@@ -232,6 +392,18 @@ namespace SheepCircle
             if (retryButton == null || !gameOverPanel.activeInHierarchy) return false;
             return RectTransformUtility.RectangleContainsScreenPoint(retryButton, screenPos, null);
         }
+
+        public RectTransform RetryButton => retryButton;
+        public RectTransform GameOverLevelsButton => gameOverLevelsButton;
+        public RectTransform GameOverMenuButton => gameOverMenuButton;
+
+        bool IsGameOverUp => gameOverPanel != null && gameOverPanel.activeInHierarchy;
+
+        public bool IsPointerOverGameOverLevelsButton(Vector2 screenPos) =>
+            IsGameOverUp && Contains(gameOverLevelsButton, screenPos);
+
+        public bool IsPointerOverGameOverMenuButton(Vector2 screenPos) =>
+            IsGameOverUp && Contains(gameOverMenuButton, screenPos);
 
         public bool IsPointerOverNextLevelButton(Vector2 screenPos)
         {

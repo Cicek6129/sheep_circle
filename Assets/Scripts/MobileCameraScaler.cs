@@ -13,7 +13,7 @@ namespace SheepCircle
     {
         [Header("Target World Dimensions (Portrait)")]
         [Tooltip("Minimum horizontal world units that must be visible across the screen width.")]
-        public float targetWorldWidth = 13.0f;
+        public float targetWorldWidth = 9.4f;
 
         [Tooltip("Minimum vertical world units that must be visible across the screen height.")]
         public float targetWorldHeight = 16.0f;

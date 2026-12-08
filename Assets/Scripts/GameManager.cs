@@ -24,6 +24,8 @@ namespace SheepCircle
         [SerializeField] Transform animalParent;
         [SerializeField] HUD hud;
         [SerializeField] new Camera camera;
+        [Tooltip("Seasons of the board, changing every few levels.")]
+        [SerializeField] MapThemes mapThemes;
 
         [Header("Animals")]
         [SerializeField] AnimalKind[] kinds;
@@ -100,7 +102,9 @@ namespace SheepCircle
         bool shepherdCreatedThisLevel;
         bool gameOver;
         bool levelComplete;
+        bool levelClearedThisFrame;
         bool waitingToStart;
+        LevelData currentData;
         int explicitQueueSpawnIndex;
 
         public RingGeometry Geometry => geometry;
@@ -153,7 +157,9 @@ namespace SheepCircle
 
         void Update()
         {
-            float dt = Time.deltaTime;
+            // Clamped so a hitch or coming back from the home screen cannot throw
+            // an animal across the ring in one step and skip past a crash.
+            float dt = Mathf.Min(Time.deltaTime, 0.05f);
 
             Pointer pointer = Pointer.current;
             if (pointer != null && pointer.press.wasPressedThisFrame && hud != null)
@@ -198,7 +204,26 @@ namespace SheepCircle
                             LoadLevel(clickedLevel);
                         }
                     }
+                    else if (hud.IsPointerOutsideLevelCard(pos))
+                    {
+                        // From the title there is no menu button to close it with.
+                        hud.HideLevelSelect();
+                    }
                     return; // Eat the tap if level select is open
+                }
+
+                if (waitingToStart && hud.IsPointerOverTitleSoundButton(pos))
+                {
+                    hud.TriggerButtonTap(hud.TitleSoundButton);
+                    hud.ToggleSound();
+                    return;
+                }
+
+                if (waitingToStart && hud.IsPointerOverLevelsButton(pos))
+                {
+                    hud.TriggerButtonTap(hud.LevelsButton);
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    return;
                 }
             }
 
@@ -216,6 +241,12 @@ namespace SheepCircle
                     hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
                     return;
                 }
+                else if (waitingToStart)
+                {
+                    // Back on the title card leaves the app, as Android users expect.
+                    Application.Quit();
+                    return;
+                }
             }
 
             // Pause game time if level select is active? 
@@ -225,9 +256,10 @@ namespace SheepCircle
             {
                 TickAnimals(dt);
 
-                if (AnyPressed(pointer))
+                // The level list sits over the title; its keys must not start a round.
+                if (!hud.IsLevelSelectActive && AnyPressed(pointer))
                 {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayTap();
+                    hud.TriggerButtonTap(hud.StartButton);
                     waitingToStart = false;
                     titleShown = true;
                     hud.HideStart();
@@ -245,15 +277,23 @@ namespace SheepCircle
                     Vector2 pos = pointer.position.ReadValue();
                     if (hud.IsPointerOverNextLevelButton(pos))
                     {
-                        hud.TriggerButtonTap(hud.GetComponentInChildren<RectTransform>());
-                        // Find and tap the next level button's MobileButton
-                        var nlBtn = hud.transform.Find("LevelComplete")?.Find("NextLevelButton");
-                        if (nlBtn != null)
-                        {
-                            var mb = nlBtn.GetComponent<MobileButton>();
-                            if (mb != null) mb.Tap();
-                        }
+                        hud.TriggerButtonTap(hud.NextLevelButton);
                         LoadLevel(currentLevel + 1);
+                    }
+                    else if (hud.IsPointerOverLevelCompleteReplayButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteReplayButton);
+                        LoadLevel(currentLevel);
+                    }
+                    else if (hud.IsPointerOverLevelCompleteLevelsButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteLevelsButton);
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    }
+                    else if (hud.IsPointerOverLevelCompleteMenuButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteMenuButton);
+                        GoToTitle();
                     }
                 }
                 return;
@@ -267,14 +307,18 @@ namespace SheepCircle
                     Vector2 pos = pointer.position.ReadValue();
                     if (hud.IsPointerOverRetryButton(pos))
                     {
-                        // Trigger the retry button animation
-                        var retryBtn = hud.transform.Find("GameOver")?.Find("RetryButton");
-                        if (retryBtn != null)
-                        {
-                            var mb = retryBtn.GetComponent<MobileButton>();
-                            if (mb != null) mb.Tap();
-                        }
+                        hud.TriggerButtonTap(hud.RetryButton);
                         RestartLevel();
+                    }
+                    else if (hud.IsPointerOverGameOverLevelsButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.GameOverLevelsButton);
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    }
+                    else if (hud.IsPointerOverGameOverMenuButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.GameOverMenuButton);
+                        GoToTitle();
                     }
                 }
                 return;
@@ -289,6 +333,9 @@ namespace SheepCircle
             CheckCrashes();
             ClearFrameFlags();
 
+            if (levelClearedThisFrame && !gameOver) LevelCompleted();
+            levelClearedThisFrame = false;
+
             cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
         }
 
@@ -296,7 +343,12 @@ namespace SheepCircle
 
         void LoadLevel(int level)
         {
+            // A quick retry cuts the game-over tune short; a level-complete tune
+            // is left to ring into the next level.
+            if (gameOver && AudioManager.Instance != null) AudioManager.Instance.StopJingle();
+
             currentLevel = level;
+            if (mapThemes != null) mapThemes.ApplyForLevel(level);
             animalsPlaced = 0;
             perfectsThisLevel = 0;
             regularAnimalsCreated = 0;
@@ -315,8 +367,11 @@ namespace SheepCircle
 
             if (entryLane != null) entryLane.Clear();
 
-            LevelData data = GetLevelData(level);
-            
+            // Cached: beyond the authored levels GetLevelData builds a new object
+            // each call, which would otherwise be garbage every frame.
+            LevelData data = currentData = GetLevelData(level);
+            levelClearedThisFrame = false;
+
             explicitQueueSpawnIndex = 0;
             if (data.explicitQueueAnimals != null && data.explicitQueueAnimals.Length > 0)
             {
@@ -457,8 +512,11 @@ namespace SheepCircle
             else if (perfectsThisLevel > 0)
                 earnedStars = 2;
 
+            LevelProgress.SaveStars(currentLevel, earnedStars);
+
             hud.SetBest(best);
-            hud.ShowLevelComplete(currentLevel + 1, earnedStars);
+            hud.ShowLevelComplete(currentLevel + 1, earnedStars, animalsPlaced, totalRegularToSend, perfectsThisLevel);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelComplete();
         }
 
         // ----------------------------------------------------------- input
@@ -501,7 +559,7 @@ namespace SheepCircle
             if (cooldownTimer > 0f) return;
             if (entryLane == null || !entryLane.HasWaiting) return;
 
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayTap();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayRelease();
 
             Animal animal = entryLane.Dequeue();
             if (animal == null) return;
@@ -517,7 +575,7 @@ namespace SheepCircle
             cooldownTimer = Mathf.Max(releaseCooldown, animal.MergeSeconds(geometry) + 0.06f);
 
             // Refill the queue with the next waiting animal.
-            RefillQueue(GetLevelData(currentLevel));
+            RefillQueue(currentData);
         }
 
         // ----------------------------------------------------------- kind picking
@@ -563,8 +621,9 @@ namespace SheepCircle
 
         void TickAnimals(float dt)
         {
-            LevelData data = GetLevelData(currentLevel);
-            float ringSpeed = data.ringSpeed;
+            // The title card ticks the idle ring before any level is loaded.
+            if (currentData == null) currentData = GetLevelData(currentLevel);
+            float ringSpeed = currentData.ringSpeed;
             finished.Clear();
 
             for (int i = 0; i < animals.Count; i++)
@@ -610,7 +669,7 @@ namespace SheepCircle
                         }
                     }
 
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayScore();
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaced(animalsPlaced + 1);
                     animalsPlaced++;
                     hud.SetProgress(animalsPlaced, totalRegularToSend);
                     hud.SetScore(animalsPlaced);
@@ -632,9 +691,11 @@ namespace SheepCircle
                             break;
                         }
                     }
+                    // Declared after this frame's crash check, so a landing that
+                    // is also a collision ends the round instead of clearing it.
                     if (!anyEntering)
                     {
-                        LevelCompleted();
+                        levelClearedThisFrame = true;
                     }
                 }
             }
@@ -736,9 +797,7 @@ namespace SheepCircle
 
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayCrash();
 
-                    // Invariant casing: the Turkish 'i' would otherwise become a
-                    // dotted capital that the default font atlas has no glyph for.
-                    EndGame($"{animals[i].Kind.displayName.ToUpperInvariant()} ile {animals[j].Kind.displayName.ToUpperInvariant()} TOSLADI!");
+                    EndGame(animals[i].Kind, animals[j].Kind);
                     return;
                 }
             }
@@ -797,7 +856,7 @@ namespace SheepCircle
 
         // ----------------------------------------------------------- game state
 
-        void EndGame(string reason)
+        void EndGame(AnimalKind a, AnimalKind b)
         {
             if (gameOver) return;
 
@@ -806,7 +865,40 @@ namespace SheepCircle
 
             int best = PlayerPrefs.GetInt(BestLevelKey, 0);
             hud.SetBest(best);
-            hud.ShowGameOver(reason, animalsPlaced);
+
+            string who = $"{Capitalised(SpokenName(a))} ile {SpokenName(b)} çarpıştı";
+            // The medallion shows whoever fell over; the shepherd has no such drawing.
+            Sprite victim = a.koSprite != null && !a.isShepherd ? a.koSprite
+                          : b.koSprite != null ? b.koSprite : a.koSprite;
+            hud.ShowGameOver(who, animalsPlaced, totalRegularToSend, currentLevel + 1, victim);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayGameOver();
+        }
+
+        /// <summary>The kinds are named without Turkish letters in the scene
+        /// (Coban, Keci); the card spells them properly, in lower case.</summary>
+        static string SpokenName(AnimalKind kind)
+        {
+            switch (kind.displayName.ToLowerInvariant())
+            {
+                case "coban": return "çoban";
+                case "keci": return "keçi";
+                case "inek": return "inek";
+                default: return kind.displayName.ToLowerInvariant();
+            }
+        }
+
+        static string Capitalised(string word) =>
+            string.IsNullOrEmpty(word) ? word : word.Substring(0, 1).ToUpperInvariant() + word.Substring(1);
+
+        /// <summary>Back to the title screen, from the game-over card.</summary>
+        void GoToTitle()
+        {
+            gameOver = false;
+            levelComplete = false;
+            waitingToStart = true;
+            hud.HideGameOver();
+            hud.HideLevelComplete();
+            hud.ShowStart(PlayerPrefs.GetInt(BestLevelKey, 0));
         }
 
         void RestartLevel() => LoadLevel(currentLevel);
