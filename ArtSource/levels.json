@@ -1,0 +1,3289 @@
+{
+ "1": {
+  "speed": 35,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   221,
+   287,
+   333
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.933,
+  "n": 1,
+  "target": 0.9,
+  "pack": 0.33,
+  "tried": 69
+ },
+ "2": {
+  "speed": 36,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   139,
+   199,
+   297
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.967,
+  "n": 2,
+  "target": 0.95,
+  "pack": 0.31,
+  "tried": 32
+ },
+ "3": {
+  "speed": 36,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   97,
+   214,
+   340
+  ],
+  "queue": [
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.983,
+  "n": 3,
+  "target": 0.95,
+  "pack": 0.31,
+  "tried": 30
+ },
+ "5": {
+  "speed": 37,
+  "ring": [
+   "Tavuk",
+   "Inek",
+   "Keci"
+  ],
+  "angles": [
+   141,
+   221,
+   286
+  ],
+  "queue": [
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.917,
+  "n": 5,
+  "target": 0.887,
+  "pack": 0.37,
+  "tried": 33
+ },
+ "4": {
+  "speed": 36,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   63,
+   182,
+   287
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Inek",
+   "Tavuk",
+   "Coban"
+  ],
+  "score": 0.883,
+  "n": 4,
+  "target": 0.919,
+  "pack": 0.29,
+  "tried": 31
+ },
+ "6": {
+  "speed": 37,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "angles": [
+   38,
+   176,
+   222,
+   360
+  ],
+  "queue": [
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Coban"
+  ],
+  "score": 0.867,
+  "n": 6,
+  "target": 0.883,
+  "pack": 0.34,
+  "tried": 68
+ },
+ "9": {
+  "speed": 38,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Inek",
+   "Koyun"
+  ],
+  "angles": [
+   68,
+   116,
+   171,
+   211
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Inek",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.8,
+  "n": 9,
+  "target": 0.811,
+  "pack": 0.45,
+  "tried": 39
+ },
+ "18": {
+  "speed": 42,
+  "ring": [
+   "Inek",
+   "Tavuk",
+   "Inek",
+   "Tavuk"
+  ],
+  "angles": [
+   111,
+   162,
+   290,
+   353
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.7,
+  "n": 18,
+  "target": 0.698,
+  "pack": 0.41,
+  "tried": 42
+ },
+ "17": {
+  "speed": 41,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   35,
+   126,
+   205,
+   316
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Tavuk"
+  ],
+  "score": 0.733,
+  "n": 17,
+  "target": 0.724,
+  "pack": 0.36,
+  "tried": 32
+ },
+ "16": {
+  "speed": 41,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   37,
+   124,
+   185,
+   297
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.767,
+  "n": 16,
+  "target": 0.758,
+  "pack": 0.38,
+  "tried": 43
+ },
+ "19": {
+  "speed": 42,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   9,
+   35,
+   73,
+   307
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.7,
+  "n": 19,
+  "target": 0.694,
+  "pack": 0.41,
+  "tried": 131
+ },
+ "31": {
+  "speed": 46,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Inek",
+   "Keci"
+  ],
+  "angles": [
+   32,
+   145,
+   171,
+   249,
+   309
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Koyun"
+  ],
+  "score": 0.683,
+  "n": 31,
+  "target": 0.674,
+  "pack": 0.44,
+  "tried": 33
+ },
+ "20": {
+  "speed": 44,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   12,
+   56,
+   173,
+   208,
+   232
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.633,
+  "n": 20,
+  "target": 0.626,
+  "pack": 0.48,
+  "tried": 54
+ },
+ "35": {
+  "speed": 47,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "angles": [
+   7,
+   47,
+   79,
+   187,
+   247
+  ],
+  "queue": [
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Keci"
+  ],
+  "score": 0.55,
+  "n": 35,
+  "target": 0.546,
+  "pack": 0.48,
+  "tried": 69
+ },
+ "34": {
+  "speed": 47,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   7,
+   88,
+   115,
+   200,
+   237
+  ],
+  "queue": [
+   "Koyun",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.567,
+  "n": 34,
+  "target": 0.567,
+  "pack": 0.47,
+  "tried": 68
+ },
+ "29": {
+  "speed": 45,
+  "ring": [
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   92,
+   149,
+   198,
+   330,
+   356
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.583,
+  "n": 29,
+  "target": 0.588,
+  "pack": 0.45,
+  "tried": 70
+ },
+ "41": {
+  "speed": 49,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   5,
+   170,
+   220,
+   337
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.55,
+  "n": 41,
+  "target": 0.565,
+  "pack": 0.46,
+  "tried": 29
+ },
+ "37": {
+  "speed": 48,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   62,
+   126,
+   180,
+   301
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Inek",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.483,
+  "n": 37,
+  "target": 0.516,
+  "pack": 0.51,
+  "tried": 27
+ },
+ "24": {
+  "speed": 44,
+  "ring": [
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   68,
+   142,
+   204,
+   307
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.667,
+  "n": 24,
+  "target": 0.673,
+  "pack": 0.44,
+  "tried": 139
+ },
+ "46": {
+  "speed": 51,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   1,
+   63,
+   101,
+   255,
+   313
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Inek",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.433,
+  "n": 46,
+  "target": 0.452,
+  "pack": 0.49,
+  "tried": 40
+ },
+ "39": {
+  "speed": 49,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   89,
+   139,
+   165,
+   185,
+   296
+  ],
+  "queue": [
+   "Inek",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Inek"
+  ],
+  "score": 0.5,
+  "n": 39,
+  "target": 0.493,
+  "pack": 0.56,
+  "tried": 72
+ },
+ "44": {
+  "speed": 50,
+  "ring": [
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   57,
+   112,
+   171,
+   211,
+   335,
+   356
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.467,
+  "n": 44,
+  "target": 0.474,
+  "pack": 0.53,
+  "tried": 36
+ },
+ "43": {
+  "speed": 50,
+  "ring": [
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   132,
+   195,
+   241,
+   295,
+   359
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.517,
+  "n": 43,
+  "target": 0.497,
+  "pack": 0.52,
+  "tried": 47
+ },
+ "45": {
+  "speed": 50,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Inek",
+   "Keci"
+  ],
+  "angles": [
+   34,
+   197,
+   222,
+   240,
+   297,
+   351
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.45,
+  "n": 45,
+  "target": 0.456,
+  "pack": 0.53,
+  "tried": 31
+ },
+ "23": {
+  "speed": 43,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Tavuk"
+  ],
+  "angles": [
+   51,
+   111,
+   160,
+   242,
+   286
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.7,
+  "n": 23,
+  "target": 0.704,
+  "pack": 0.42,
+  "tried": 197
+ },
+ "49": {
+  "speed": 52,
+  "ring": [
+   "Tavuk",
+   "Inek",
+   "Keci",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   99,
+   150,
+   187,
+   303,
+   334
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Coban"
+  ],
+  "score": 0.417,
+  "n": 49,
+  "target": 0.41,
+  "pack": 0.44,
+  "tried": 25
+ },
+ "40": {
+  "speed": 51,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "angles": [
+   27,
+   55,
+   118,
+   184,
+   304
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.45,
+  "n": 40,
+  "target": 0.444,
+  "pack": 0.49,
+  "tried": 38
+ },
+ "56": {
+  "speed": 54,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   19,
+   38,
+   124,
+   248,
+   299
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Inek",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.4,
+  "n": 56,
+  "target": 0.374,
+  "pack": 0.56,
+  "tried": 49
+ },
+ "48": {
+  "speed": 51,
+  "ring": [
+   "Inek",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   85,
+   152,
+   176,
+   221,
+   348
+  ],
+  "queue": [
+   "Keci",
+   "Inek",
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.417,
+  "n": 48,
+  "target": 0.414,
+  "pack": 0.48,
+  "tried": 101
+ },
+ "57": {
+  "speed": 54,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   3,
+   57,
+   129,
+   183,
+   301
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.333,
+  "n": 57,
+  "target": 0.356,
+  "pack": 0.55,
+  "tried": 33
+ },
+ "58": {
+  "speed": 54,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   39,
+   55,
+   120,
+   164,
+   226,
+   325
+  ],
+  "queue": [
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "score": 0.333,
+  "n": 58,
+  "target": 0.342,
+  "pack": 0.56,
+  "tried": 34
+ },
+ "54": {
+  "speed": 53,
+  "ring": [
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   73,
+   99,
+   122,
+   154,
+   220,
+   354
+  ],
+  "queue": [
+   "Tavuk",
+   "Inek",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.4,
+  "n": 54,
+  "target": 0.393,
+  "pack": 0.56,
+  "tried": 100
+ },
+ "62": {
+  "speed": 56,
+  "ring": [
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   14,
+   61,
+   133,
+   254,
+   327
+  ],
+  "queue": [
+   "Keci",
+   "Inek",
+   "Inek",
+   "Tavuk",
+   "Coban",
+   "Inek",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.367,
+  "n": 62,
+  "target": 0.361,
+  "pack": 0.53,
+  "tried": 57
+ },
+ "61": {
+  "speed": 55,
+  "ring": [
+   "Tavuk",
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   35,
+   112,
+   163,
+   253,
+   315,
+   331
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.4,
+  "n": 61,
+  "target": 0.388,
+  "pack": 0.57,
+  "tried": 84
+ },
+ "63": {
+  "speed": 56,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   102,
+   143,
+   184,
+   241,
+   341
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Coban",
+   "Keci"
+  ],
+  "score": 0.333,
+  "n": 63,
+  "target": 0.341,
+  "pack": 0.5,
+  "tried": 32
+ },
+ "60": {
+  "speed": 57,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Inek"
+  ],
+  "angles": [
+   55,
+   72,
+   206,
+   325,
+   352
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Inek",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.3,
+  "n": 60,
+  "target": 0.305,
+  "pack": 0.59,
+  "tried": 54
+ },
+ "65": {
+  "speed": 57,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   27,
+   100,
+   158,
+   182,
+   207,
+   329
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Keci"
+  ],
+  "score": 0.3,
+  "n": 65,
+  "target": 0.312,
+  "pack": 0.57,
+  "tried": 45
+ },
+ "67": {
+  "speed": 57,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   17,
+   39,
+   150,
+   180,
+   198,
+   229,
+   249
+  ],
+  "queue": [
+   "Keci",
+   "Keci",
+   "Inek",
+   "Inek",
+   "Koyun",
+   "Coban",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "score": 0.3,
+  "n": 67,
+  "target": 0.295,
+  "pack": 0.64,
+  "tried": 27
+ },
+ "68": {
+  "speed": 58,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   87,
+   125,
+   200,
+   286,
+   322,
+   348
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Coban"
+  ],
+  "score": 0.283,
+  "n": 68,
+  "target": 0.283,
+  "pack": 0.5,
+  "tried": 33
+ },
+ "69": {
+  "speed": 58,
+  "ring": [
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Keci",
+   "Inek",
+   "Inek"
+  ],
+  "angles": [
+   33,
+   141,
+   208,
+   246,
+   320,
+   351
+  ],
+  "queue": [
+   "Keci",
+   "Keci",
+   "Keci",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.267,
+  "n": 69,
+  "target": 0.281,
+  "pack": 0.65,
+  "tried": 36
+ },
+ "7": {
+  "speed": 38,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   91,
+   178,
+   303,
+   351
+  ],
+  "queue": [
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Keci"
+  ],
+  "score": 0.85,
+  "n": 7,
+  "target": 0.844,
+  "pack": 0.34,
+  "tried": 6689
+ },
+ "8": {
+  "speed": 38,
+  "ring": [
+   "Inek",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   24,
+   57,
+   124,
+   151,
+   336
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Coban"
+  ],
+  "score": 0.817,
+  "n": 8,
+  "target": 0.814,
+  "pack": 0.37,
+  "tried": 5945
+ },
+ "10": {
+  "speed": 41,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   16,
+   156,
+   313
+  ],
+  "queue": [
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.733,
+  "n": 10,
+  "target": 0.732,
+  "pack": 0.45,
+  "tried": 2832
+ },
+ "11": {
+  "speed": 39,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   99,
+   122,
+   229,
+   288,
+   351
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.933,
+  "n": 11,
+  "target": 0.934,
+  "pack": 0.36,
+  "tried": 6948
+ },
+ "12": {
+  "speed": 39,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   13,
+   64,
+   95,
+   203,
+   313
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Tavuk"
+  ],
+  "score": 0.867,
+  "n": 12,
+  "target": 0.871,
+  "pack": 0.43,
+  "tried": 6784
+ },
+ "13": {
+  "speed": 40,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   7,
+   135,
+   182,
+   309
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.833,
+  "n": 13,
+  "target": 0.826,
+  "pack": 0.35,
+  "tried": 6425
+ },
+ "15": {
+  "speed": 41,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Inek",
+   "Tavuk"
+  ],
+  "angles": [
+   73,
+   133,
+   189,
+   358
+  ],
+  "queue": [
+   "Keci",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.767,
+  "n": 15,
+  "target": 0.762,
+  "pack": 0.44,
+  "tried": 6094
+ },
+ "14": {
+  "speed": 40,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Inek"
+  ],
+  "angles": [
+   22,
+   123,
+   156,
+   343
+  ],
+  "queue": [
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Tavuk"
+  ],
+  "score": 0.783,
+  "n": 14,
+  "target": 0.79,
+  "pack": 0.42,
+  "tried": 5880
+ },
+ "21": {
+  "speed": 43,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   95,
+   214,
+   302,
+   329
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Keci"
+  ],
+  "score": 0.8,
+  "n": 21,
+  "target": 0.798,
+  "pack": 0.4,
+  "tried": 3052
+ },
+ "22": {
+  "speed": 43,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Inek"
+  ],
+  "angles": [
+   4,
+   94,
+   109,
+   306
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Inek",
+   "Inek"
+  ],
+  "score": 0.75,
+  "n": 22,
+  "target": 0.743,
+  "pack": 0.44,
+  "tried": 3010
+ },
+ "25": {
+  "speed": 44,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Inek"
+  ],
+  "angles": [
+   98,
+   168,
+   208,
+   296,
+   336
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.65,
+  "n": 25,
+  "target": 0.648,
+  "pack": 0.42,
+  "tried": 2283
+ },
+ "27": {
+  "speed": 45,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   72,
+   167,
+   194,
+   251,
+   349
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.617,
+  "n": 27,
+  "target": 0.614,
+  "pack": 0.48,
+  "tried": 2656
+ },
+ "26": {
+  "speed": 44,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   79,
+   108,
+   192,
+   232,
+   332
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Tavuk"
+  ],
+  "score": 0.65,
+  "n": 26,
+  "target": 0.644,
+  "pack": 0.39,
+  "tried": 2488
+ },
+ "28": {
+  "speed": 45,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   5,
+   87,
+   106,
+   134,
+   218,
+   246
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.6,
+  "n": 28,
+  "target": 0.592,
+  "pack": 0.49,
+  "tried": 2645
+ },
+ "32": {
+  "speed": 46,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Inek"
+  ],
+  "angles": [
+   53,
+   134,
+   166,
+   219,
+   357
+  ],
+  "queue": [
+   "Inek",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.633,
+  "n": 32,
+  "target": 0.628,
+  "pack": 0.45,
+  "tried": 2538
+ },
+ "33": {
+  "speed": 47,
+  "ring": [
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   24,
+   63,
+   117,
+   255,
+   307
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Coban",
+   "Koyun",
+   "Inek",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.6,
+  "n": 33,
+  "target": 0.594,
+  "pack": 0.55,
+  "tried": 2433
+ },
+ "36": {
+  "speed": 48,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   9,
+   118,
+   228,
+   294,
+   331
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Inek",
+   "Coban"
+  ],
+  "score": 0.55,
+  "n": 36,
+  "target": 0.542,
+  "pack": 0.43,
+  "tried": 2293
+ },
+ "30": {
+  "speed": 48,
+  "ring": [
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   47,
+   94,
+   195,
+   217,
+   233
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.533,
+  "n": 30,
+  "target": 0.53,
+  "pack": 0.53,
+  "tried": 890
+ },
+ "38": {
+  "speed": 48,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   10,
+   90,
+   136,
+   255
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Inek",
+   "Keci",
+   "Coban",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.5,
+  "n": 38,
+  "target": 0.497,
+  "pack": 0.51,
+  "tried": 909
+ },
+ "42": {
+  "speed": 49,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   19,
+   141,
+   166,
+   254,
+   325
+  ],
+  "queue": [
+   "Koyun",
+   "Inek",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.533,
+  "n": 42,
+  "target": 0.525,
+  "pack": 0.49,
+  "tried": 1094
+ },
+ "47": {
+  "speed": 51,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Inek"
+  ],
+  "angles": [
+   41,
+   71,
+   186,
+   211,
+   339
+  ],
+  "queue": [
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.433,
+  "n": 47,
+  "target": 0.43,
+  "pack": 0.57,
+  "tried": 981
+ },
+ "50": {
+  "speed": 54,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   97,
+   136,
+   156,
+   212,
+   350
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.367,
+  "n": 50,
+  "target": 0.369,
+  "pack": 0.52,
+  "tried": 421
+ },
+ "51": {
+  "speed": 52,
+  "ring": [
+   "Keci",
+   "Koyun",
+   "Inek",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   87,
+   118,
+   168,
+   203,
+   347
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "score": 0.467,
+  "n": 51,
+  "target": 0.469,
+  "pack": 0.47,
+  "tried": 877
+ },
+ "52": {
+  "speed": 53,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Inek",
+   "Tavuk",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   9,
+   72,
+   134,
+   172,
+   290,
+   321,
+   346
+  ],
+  "queue": [
+   "Inek",
+   "Koyun",
+   "Coban",
+   "Coban",
+   "Koyun",
+   "Inek",
+   "Koyun",
+   "Inek"
+  ],
+  "score": 0.433,
+  "n": 52,
+  "target": 0.436,
+  "pack": 0.62,
+  "tried": 815
+ },
+ "53": {
+  "speed": 53,
+  "ring": [
+   "Inek",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   70,
+   114,
+   156,
+   184,
+   316
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "score": 0.417,
+  "n": 53,
+  "target": 0.412,
+  "pack": 0.49,
+  "tried": 870
+ },
+ "55": {
+  "speed": 54,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   33,
+   56,
+   113,
+   153,
+   184,
+   346
+  ],
+  "queue": [
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Coban",
+   "Koyun",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.383,
+  "n": 55,
+  "target": 0.378,
+  "pack": 0.5,
+  "tried": 429
+ },
+ "77": {
+  "speed": 60,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   17,
+   81,
+   142,
+   226,
+   327,
+   349
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Coban",
+   "Coban",
+   "Inek",
+   "Keci",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.25,
+  "n": 77,
+  "target": 0.247,
+  "pack": 0.63,
+  "tried": 30
+ },
+ "71": {
+  "speed": 58,
+  "ring": [
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   101,
+   157,
+   187,
+   207,
+   294,
+   337
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Keci"
+  ],
+  "score": 0.317,
+  "n": 71,
+  "target": 0.322,
+  "pack": 0.56,
+  "tried": 72
+ },
+ "74": {
+  "speed": 59,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   65,
+   116,
+   179,
+   222,
+   243,
+   323
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Inek",
+   "Koyun"
+  ],
+  "score": 0.25,
+  "n": 74,
+  "target": 0.27,
+  "pack": 0.63,
+  "tried": 33
+ },
+ "88": {
+  "speed": 63,
+  "ring": [
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   21,
+   55,
+   116,
+   136,
+   163,
+   214,
+   246
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.217,
+  "n": 88,
+  "target": 0.206,
+  "pack": 0.56,
+  "tried": 52
+ },
+ "86": {
+  "speed": 63,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   2,
+   48,
+   91,
+   158,
+   193,
+   300
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.217,
+  "n": 86,
+  "target": 0.222,
+  "pack": 0.57,
+  "tried": 38
+ },
+ "59": {
+  "speed": 55,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   0,
+   21,
+   105,
+   173,
+   202
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Inek",
+   "Coban",
+   "Koyun"
+  ],
+  "score": 0.333,
+  "n": 59,
+  "target": 0.339,
+  "pack": 0.55,
+  "tried": 397
+ },
+ "87": {
+  "speed": 63,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   3,
+   29,
+   54,
+   157,
+   178,
+   252
+  ],
+  "queue": [
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Inek",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.233,
+  "n": 87,
+  "target": 0.213,
+  "pack": 0.6,
+  "tried": 40
+ },
+ "79": {
+  "speed": 61,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Inek"
+  ],
+  "angles": [
+   12,
+   51,
+   120,
+   153,
+   184,
+   204,
+   296
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.233,
+  "n": 79,
+  "target": 0.236,
+  "pack": 0.65,
+  "tried": 78
+ },
+ "78": {
+  "speed": 61,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   22,
+   101,
+   201,
+   235,
+   287,
+   359
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Inek"
+  ],
+  "score": 0.233,
+  "n": 78,
+  "target": 0.238,
+  "pack": 0.57,
+  "tried": 54
+ },
+ "76": {
+  "speed": 60,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   32,
+   53,
+   134,
+   207,
+   305,
+   322
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Inek",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.283,
+  "n": 76,
+  "target": 0.259,
+  "pack": 0.6,
+  "tried": 80
+ },
+ "84": {
+  "speed": 62,
+  "ring": [
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Keci"
+  ],
+  "angles": [
+   70,
+   117,
+   196,
+   213,
+   237,
+   304,
+   330
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.233,
+  "n": 84,
+  "target": 0.23,
+  "pack": 0.61,
+  "tried": 85
+ },
+ "98": {
+  "speed": 66,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Inek",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   60,
+   88,
+   115,
+   215,
+   251,
+   311,
+   342
+  ],
+  "queue": [
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.183,
+  "n": 98,
+  "target": 0.191,
+  "pack": 0.67,
+  "tried": 1155
+ },
+ "82": {
+  "speed": 62,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Keci",
+   "Inek",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   57,
+   96,
+   123,
+   184,
+   304,
+   328,
+   351
+  ],
+  "queue": [
+   "Koyun",
+   "Inek",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.25,
+  "n": 82,
+  "target": 0.254,
+  "pack": 0.63,
+  "tried": 95
+ },
+ "64": {
+  "speed": 56,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   16,
+   150,
+   171,
+   241,
+   314
+  ],
+  "queue": [
+   "Tavuk",
+   "Inek",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Inek"
+  ],
+  "score": 0.333,
+  "n": 64,
+  "target": 0.325,
+  "pack": 0.56,
+  "tried": 377
+ },
+ "66": {
+  "speed": 57,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   36,
+   95,
+   119,
+   143,
+   163,
+   285
+  ],
+  "queue": [
+   "Inek",
+   "Inek",
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.317,
+  "n": 66,
+  "target": 0.31,
+  "pack": 0.57,
+  "tried": 464
+ },
+ "73": {
+  "speed": 59,
+  "ring": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Koyun"
+  ],
+  "angles": [
+   24,
+   66,
+   165,
+   214,
+   245,
+   328
+  ],
+  "queue": [
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.283,
+  "n": 73,
+  "target": 0.283,
+  "pack": 0.57,
+  "tried": 158
+ },
+ "70": {
+  "speed": 60,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Inek"
+  ],
+  "angles": [
+   28,
+   64,
+   108,
+   155,
+   196,
+   237,
+   330
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Koyun"
+  ],
+  "score": 0.233,
+  "n": 70,
+  "target": 0.253,
+  "pack": 0.6,
+  "tried": 183
+ },
+ "99": {
+  "speed": 67,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   67,
+   96,
+   134,
+   171,
+   327,
+   348
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Inek",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Tavuk"
+  ],
+  "score": 0.183,
+  "n": 99,
+  "target": 0.192,
+  "pack": 0.57,
+  "tried": 42
+ },
+ "80": {
+  "speed": 63,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   1,
+   70,
+   106,
+   153,
+   293,
+   322
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.2,
+  "n": 80,
+  "target": 0.213,
+  "pack": 0.66,
+  "tried": 103
+ },
+ "75": {
+  "speed": 60,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   62,
+   90,
+   117,
+   136,
+   171,
+   248,
+   310
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Coban",
+   "Inek",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.267,
+  "n": 75,
+  "target": 0.26,
+  "pack": 0.61,
+  "tried": 170
+ },
+ "72": {
+  "speed": 59,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Tavuk",
+   "Koyun",
+   "Inek"
+  ],
+  "angles": [
+   55,
+   87,
+   122,
+   253,
+   306,
+   359
+  ],
+  "queue": [
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.3,
+  "n": 72,
+  "target": 0.299,
+  "pack": 0.55,
+  "tried": 165
+ },
+ "81": {
+  "speed": 61,
+  "ring": [
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "angles": [
+   26,
+   62,
+   125,
+   226,
+   255,
+   326
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.233,
+  "n": 81,
+  "target": 0.272,
+  "pack": 0.59,
+  "tried": 190
+ },
+ "83": {
+  "speed": 62,
+  "ring": [
+   "Inek",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Koyun"
+  ],
+  "angles": [
+   43,
+   115,
+   142,
+   181,
+   230,
+   251,
+   338
+  ],
+  "queue": [
+   "Keci",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.233,
+  "n": 83,
+  "target": 0.241,
+  "pack": 0.62,
+  "tried": 204
+ },
+ "85": {
+  "speed": 63,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Inek",
+   "Inek",
+   "Keci",
+   "Keci"
+  ],
+  "angles": [
+   15,
+   59,
+   78,
+   172,
+   204,
+   237,
+   338
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Keci"
+  ],
+  "score": 0.217,
+  "n": 85,
+  "target": 0.223,
+  "pack": 0.65,
+  "tried": 214
+ },
+ "90": {
+  "speed": 66,
+  "ring": [
+   "Tavuk",
+   "Tavuk",
+   "Inek",
+   "Tavuk",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   10,
+   34,
+   132,
+   176,
+   196,
+   314
+  ],
+  "queue": [
+   "Tavuk",
+   "Inek",
+   "Inek",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Inek"
+  ],
+  "score": 0.183,
+  "n": 90,
+  "target": 0.187,
+  "pack": 0.63,
+  "tried": 212
+ },
+ "91": {
+  "speed": 64,
+  "ring": [
+   "Inek",
+   "Tavuk",
+   "Inek",
+   "Inek",
+   "Tavuk",
+   "Inek",
+   "Koyun"
+  ],
+  "angles": [
+   9,
+   38,
+   60,
+   115,
+   220,
+   244,
+   313
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.25,
+  "n": 91,
+  "target": 0.239,
+  "pack": 0.64,
+  "tried": 52
+ },
+ "96": {
+  "speed": 66,
+  "ring": [
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Koyun",
+   "Tavuk"
+  ],
+  "angles": [
+   43,
+   67,
+   192,
+   237,
+   296,
+   317,
+   351
+  ],
+  "queue": [
+   "Keci",
+   "Koyun",
+   "Inek",
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "score": 0.217,
+  "n": 96,
+  "target": 0.202,
+  "pack": 0.59,
+  "tried": 47
+ },
+ "97": {
+  "speed": 66,
+  "ring": [
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Keci",
+   "Tavuk"
+  ],
+  "angles": [
+   37,
+   56,
+   145,
+   165,
+   205,
+   223,
+   321
+  ],
+  "queue": [
+   "Keci",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Inek"
+  ],
+  "score": 0.2,
+  "n": 97,
+  "target": 0.195,
+  "pack": 0.61,
+  "tried": 1125
+ },
+ "100": {
+  "speed": 69,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Inek",
+   "Tavuk"
+  ],
+  "angles": [
+   2,
+   64,
+   109,
+   204,
+   246,
+   328
+  ],
+  "queue": [
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Keci"
+  ],
+  "score": 0.183,
+  "n": 100,
+  "target": 0.18,
+  "pack": 0.58,
+  "tried": 636
+ },
+ "95": {
+  "speed": 66,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Inek"
+  ],
+  "angles": [
+   11,
+   60,
+   99,
+   140,
+   201,
+   236
+  ],
+  "queue": [
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Tavuk",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.217,
+  "n": 95,
+  "target": 0.201,
+  "pack": 0.54,
+  "tried": 35
+ },
+ "92": {
+  "speed": 65,
+  "ring": [
+   "Koyun",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Tavuk",
+   "Keci"
+  ],
+  "angles": [
+   16,
+   115,
+   149,
+   178,
+   207,
+   255,
+   299
+  ],
+  "queue": [
+   "Tavuk",
+   "Tavuk",
+   "Tavuk",
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Keci",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Tavuk"
+  ],
+  "score": 0.217,
+  "n": 92,
+  "target": 0.225,
+  "pack": 0.55,
+  "tried": 66
+ },
+ "94": {
+  "speed": 65,
+  "ring": [
+   "Koyun",
+   "Inek",
+   "Inek",
+   "Keci",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   16,
+   76,
+   118,
+   216,
+   310,
+   341
+  ],
+  "queue": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Coban",
+   "Koyun",
+   "Tavuk",
+   "Coban",
+   "Tavuk",
+   "Keci",
+   "Koyun"
+  ],
+  "score": 0.2,
+  "n": 94,
+  "target": 0.207,
+  "pack": 0.59,
+  "tried": 129
+ },
+ "89": {
+  "speed": 64,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Koyun",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Tavuk"
+  ],
+  "angles": [
+   24,
+   58,
+   111,
+   232,
+   290,
+   309,
+   346
+  ],
+  "queue": [
+   "Koyun",
+   "Tavuk",
+   "Koyun",
+   "Coban",
+   "Keci",
+   "Koyun",
+   "Keci",
+   "Tavuk",
+   "Coban",
+   "Koyun",
+   "Keci"
+  ],
+  "score": 0.2,
+  "n": 89,
+  "target": 0.206,
+  "pack": 0.62,
+  "tried": 1124
+ },
+ "93": {
+  "speed": 65,
+  "ring": [
+   "Tavuk",
+   "Koyun",
+   "Tavuk",
+   "Keci",
+   "Koyun",
+   "Tavuk",
+   "Koyun"
+  ],
+  "angles": [
+   20,
+   50,
+   69,
+   85,
+   182,
+   323,
+   343
+  ],
+  "queue": [
+   "Inek",
+   "Keci",
+   "Keci",
+   "Coban",
+   "Keci",
+   "Keci",
+   "Keci",
+   "Koyun",
+   "Coban",
+   "Inek",
+   "Tavuk"
+  ],
+  "score": 0.217,
+  "n": 93,
+  "target": 0.215,
+  "pack": 0.66,
+  "tried": 1061
+ }
+}
