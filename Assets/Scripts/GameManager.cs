@@ -41,6 +41,10 @@ namespace SheepCircle
         [SerializeField] float releaseCooldown = 0.34f;
         [SerializeField] float restartDelay = 0.6f;
         [SerializeField] float levelCompleteDelay = 1.5f;
+        [Tooltip("A landing counts as PERFECT when it ends up at most this far (world units) " +
+                 "past touching distance from the nearest animal. 0.5 gives a 0.17-0.4 s timing " +
+                 "window on the authored levels; ArtSource/level_solver.py checks it.")]
+        [SerializeField] float perfectMargin = 0.5f;
 
         const string BestLevelKey = "SheepCircle.BestLevel";
 
@@ -479,11 +483,7 @@ namespace SheepCircle
                 PlayerPrefs.Save();
             }
 
-            int earnedStars = 1;
-            if (perfectsThisLevel >= totalRegularToSend && totalRegularToSend > 0)
-                earnedStars = 3;
-            else if (perfectsThisLevel > 0)
-                earnedStars = 2;
+            int earnedStars = LevelProgress.StarsEarned(perfectsThisLevel, totalRegularToSend);
 
             LevelProgress.SaveStars(currentLevel, earnedStars);
 
@@ -631,7 +631,6 @@ namespace SheepCircle
                     }
 
                     // A perfect pass is when the distance is very close to the crash radius.
-                    float perfectMargin = 0.25f; 
                     if (minDistanceSq < float.MaxValue)
                     {
                         float dist = Mathf.Sqrt(minDistanceSq);

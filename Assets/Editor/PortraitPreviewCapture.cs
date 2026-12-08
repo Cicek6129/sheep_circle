@@ -361,7 +361,10 @@ namespace SheepCircle.Editor
             {
                 string path = Path.Combine(SessionState.GetString(OutDirKey, ""), "5_autoplay.png");
                 ScreenCapture.CaptureScreenshot(path);
-                Log($"autoplay result at {g:0.00}s: {(cleared ? "CLEARED" : over ? "CRASHED" : "stuck")}, placed {placed}");
+                int perfects = (int)type.GetField("perfectsThisLevel", f).GetValue(gm);
+                int total = (int)type.GetField("totalRegularToSend", f).GetValue(gm);
+                Log($"autoplay result at {g:0.00}s: {(cleared ? "CLEARED" : over ? "CRASHED" : "stuck")}, placed {placed}, " +
+                    $"perfects {perfects}, stars {(cleared ? LevelProgress.StarsEarned(perfects, total) : 0)}");
                 autoTaps.Clear();
                 EditorApplication.delayCall += () => EditorApplication.isPlaying = false;
                 return;

@@ -12284,6 +12284,7 @@ MonoBehaviour:
   releaseCooldown: 0.34
   restartDelay: 0.6
   levelCompleteDelay: 1.5
+  perfectMargin: 0.5
 --- !u!4 &1217245143
 Transform:
   m_ObjectHideFlags: 0

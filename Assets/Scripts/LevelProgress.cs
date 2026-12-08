@@ -20,6 +20,16 @@ namespace SheepCircle
             return Mathf.Clamp(saved, 0, 3);
         }
 
+        /// <summary>Stars for a cleared level: three when at least two thirds of the
+        /// animals landed PERFECT, two for at least a third, else one.</summary>
+        public static int StarsEarned(int perfects, int total)
+        {
+            if (total <= 0) return 1;
+            if (perfects * 3 >= total * 2) return 3;
+            if (perfects * 3 >= total) return 2;
+            return 1;
+        }
+
         /// <summary>Keeps the better of the saved and the new result.</summary>
         public static void SaveStars(int level, int stars)
         {
