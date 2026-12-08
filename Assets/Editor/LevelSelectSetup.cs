@@ -13,12 +13,14 @@ namespace SheepCircle.EditorTools
     /// ArtSource/make_levels_art.py): the meadow, the wooden board with its
     /// ANA MENÜ ribbon and fifteen tiles. Each tile is green with the stars its
     /// level earned, or wooden with a lock; HUD.ShowLevelSelect picks which.
+    /// Under the board, page arrows (ArtSource/make_level_arrows.py) and
+    /// "2 / 3" flip through the levels fifteen at a time, once there are more.
     ///
     /// Built once per layout version; bump RootName to roll out a change.
     /// </summary>
     public static class LevelSelectSetup
     {
-        const string RootName = "LevelSelect_v2";
+        const string RootName = "LevelSelect_v3";
         const string Dir = "levels/";
         const string BackgroundPath = "Assets/Art/" + Dir + "lv_background.jpg";
         const string OpenTextPath = "Assets/Art/" + Dir + "lv_number_open.mat";
@@ -67,13 +69,14 @@ namespace SheepCircle.EditorTools
             Transform panel = hud != null ? hud.transform.Find("LevelSelectPanel") : null;
             if (panel == null) return false;
 
-            foreach (string piece in new[] { "lv_board", "lv_ribbon", "lv_tile_open", "lv_tile_locked" })
+            foreach (string piece in new[] { "lv_board", "lv_ribbon", "lv_tile_open", "lv_tile_locked", "lv_arrow_prev", "lv_arrow_next" })
                 Import(Dir + piece, Vector4.zero);
 
             Sprite bg = LoadPicture(BackgroundPath), board = Load(Dir + "lv_board"), ribbon = Load(Dir + "lv_ribbon"),
-                   open = Load(Dir + "lv_tile_open"), locked = Load(Dir + "lv_tile_locked"), star = Load("score_star");
+                   open = Load(Dir + "lv_tile_open"), locked = Load(Dir + "lv_tile_locked"), star = Load("score_star"),
+                   prev = Load(Dir + "lv_arrow_prev"), next = Load(Dir + "lv_arrow_next");
 
-            foreach (Sprite s in new[] { bg, board, ribbon, open, locked, star })
+            foreach (Sprite s in new[] { bg, board, ribbon, open, locked, star, prev, next })
             {
                 if (s == null)
                 {
@@ -136,6 +139,10 @@ namespace SheepCircle.EditorTools
                 n.fontStyle &= ~FontStyles.Bold;
                 n.fontSharedMaterial = i == 0 ? openText : lockedText;
                 n.rectTransform.Place(Middle, new Vector2(0f, drop - 3.5f), new Vector2(150f, 110f));
+                // Three digits from level 100 on: shrink rather than spill.
+                n.enableAutoSizing = true;
+                n.fontSizeMin = 50f;
+                n.fontSizeMax = 86f;
                 numbers[i] = n;
 
                 for (int k = 0; k < 3; k++)
@@ -148,6 +155,26 @@ namespace SheepCircle.EditorTools
                 }
             }
 
+            // ---------------------------------------------------- page arrows
+
+            // Under the board, whose bottom edge is 505 units below the middle.
+            const float arrowsY = -615f;
+            var arrowSize = new Vector2(150f, 150f * 306f / 289f);
+            Image prevButton = Picture("PrevPage", panel, prev, Color.white);
+            prevButton.rectTransform.Place(Middle, new Vector2(-190f, arrowsY), arrowSize);
+            GameSceneBuilder.SetMobileButtonDefaults(prevButton.gameObject.AddComponent<MobileButton>());
+            Image nextButton = Picture("NextPage", panel, next, Color.white);
+            nextButton.rectTransform.Place(Middle, new Vector2(190f, arrowsY), arrowSize);
+            GameSceneBuilder.SetMobileButtonDefaults(nextButton.gameObject.AddComponent<MobileButton>());
+
+            TextMeshProUGUI page = Text("PageText", panel, "1 / 1", 64f, Color.white);
+            page.fontStyle &= ~FontStyles.Bold;
+            page.fontSharedMaterial = openText;
+            page.rectTransform.Place(Middle, new Vector2(0f, arrowsY), new Vector2(230f, 100f));
+            prevButton.gameObject.SetActive(false);
+            nextButton.gameObject.SetActive(false);
+            page.gameObject.SetActive(false);
+
             var so = new SerializedObject(hud);
             Assign(so.FindProperty("levelButtonImages"), tiles);
             Assign(so.FindProperty("levelButtonTexts"), numbers);
@@ -157,6 +184,9 @@ namespace SheepCircle.EditorTools
             so.FindProperty("levelOpenText").objectReferenceValue = openText;
             so.FindProperty("levelLockedText").objectReferenceValue = lockedText;
             so.FindProperty("levelStarSpacing").floatValue = 35.5f;
+            so.FindProperty("levelPrevButton").objectReferenceValue = prevButton.rectTransform;
+            so.FindProperty("levelNextButton").objectReferenceValue = nextButton.rectTransform;
+            so.FindProperty("levelPageText").objectReferenceValue = page;
             so.ApplyModifiedPropertiesWithoutUndo();
             return true;
         }
