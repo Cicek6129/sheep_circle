@@ -49,6 +49,8 @@ namespace SheepCircle.Editor
             new Step { time = 3.7f, action = "shot:2c_walk" },
             new Step { time = 3.8f, action = "shot:2d_walk" },
             new Step { time = 4.0f, action = "tap" },
+            // With "levels=N": flip back a page before the next shot.
+            new Step { time = 4.3f, action = "flip" },
             new Step { time = 4.9f, action = "shot:3_released" },
             new Step { time = 5.2f, action = "tap" },
             new Step { time = 6.2f, action = "tap" },
@@ -64,6 +66,15 @@ namespace SheepCircle.Editor
         static float levelLoadedAt = -1f;
         static int autoTapIndex;
         static float autoDoneAt = -1f;
+
+        /// <summary>The saved record and stars before a run, put back after it:
+        /// a preview that clears a level must not count as the player's.</summary>
+        static readonly Dictionary<string, int> savedProgress = new Dictionary<string, int>();
+        static IEnumerable<string> ProgressKeys()
+        {
+            yield return "SheepCircle.BestLevel";
+            for (int i = 0; i < 200; i++) yield return "SheepCircle.Stars." + i;
+        }
         static bool running;
 
         static PortraitPreviewCapture()
@@ -132,7 +143,14 @@ namespace SheepCircle.Editor
                 string crash = Array.Find(lines, l => l.Trim().StartsWith("crash="));
                 SessionState.SetString(CrashKey, crash != null ? crash.Trim().Substring(6) : "");
                 // "levels": open the level select.
-                SessionState.SetBool(LevelsKey, Array.Exists(lines, l => l.Trim() == "levels"));
+                // "levels=20": as if level 20 were the furthest reached (the saved
+                // record is not touched), then flip back a page.
+                string levels = Array.Find(lines, l => l.Trim() == "levels" || l.Trim().StartsWith("levels="));
+                SessionState.SetBool(LevelsKey, levels != null);
+                int levelsBest = 0;
+                if (levels != null && levels.Trim().StartsWith("levels="))
+                    int.TryParse(levels.Trim().Substring(7), out levelsBest);
+                SessionState.SetInt(LevelsKey + ".Best", levelsBest);
                 // "level=5": play that level (1-based) instead of the first.
                 string level = Array.Find(lines, l => l.Trim().StartsWith("level="));
                 int levelNumber = 0;
@@ -184,6 +202,9 @@ namespace SheepCircle.Editor
             levelLoadedAt = -1f;
             autoTapIndex = 0;
             autoDoneAt = -1f;
+            savedProgress.Clear();
+            foreach (string key in ProgressKeys())
+                if (PlayerPrefs.HasKey(key)) savedProgress[key] = PlayerPrefs.GetInt(key);
 
             // Synthetic pointer events are dropped unless the Game view has focus,
             // which it does not when nobody is looking at the editor.
@@ -213,6 +234,13 @@ namespace SheepCircle.Editor
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
             running = false;
             SessionState.SetBool(FlagKey, false);
+
+            foreach (string key in ProgressKeys())
+            {
+                if (savedProgress.TryGetValue(key, out int value)) PlayerPrefs.SetInt(key, value);
+                else PlayerPrefs.DeleteKey(key);
+            }
+            PlayerPrefs.Save();
 
             try
             {
@@ -248,7 +276,19 @@ namespace SheepCircle.Editor
 
             try
             {
-                if (step.action == "tap")
+                if (step.action == "tap" && SessionState.GetBool(LevelsKey, false))
+                {
+                    // a tap would land on a level tile and start it
+                }
+                else if (step.action == "flip")
+                {
+                    if (SessionState.GetInt(LevelsKey + ".Best", 0) > 0)
+                    {
+                        UnityEngine.Object.FindFirstObjectByType<HUD>()?.ChangeLevelPage(-1);
+                        Log($"t={t:0.0} flipped back a page");
+                    }
+                }
+                else if (step.action == "tap")
                 {
                     SendMouse(true);
                     releasePending = true;
@@ -288,7 +328,8 @@ namespace SheepCircle.Editor
                     if (SessionState.GetBool(LevelsKey, false))
                     {
                         var hud = UnityEngine.Object.FindFirstObjectByType<HUD>();
-                        if (hud != null) hud.ShowLevelSelect(PlayerPrefs.GetInt("SheepCircle.BestLevel", 0));
+                        int best = SessionState.GetInt(LevelsKey + ".Best", 0);
+                        if (hud != null) hud.ShowLevelSelect(best > 0 ? best - 1 : PlayerPrefs.GetInt("SheepCircle.BestLevel", 0));
                         Log("opened level select");
                     }
                 }

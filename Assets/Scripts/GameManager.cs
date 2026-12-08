@@ -155,6 +155,14 @@ namespace SheepCircle
 
                 if (hud.IsLevelSelectActive)
                 {
+                    int pageArrow = hud.GetClickedLevelPageArrow(pos);
+                    if (pageArrow != 0)
+                    {
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlayTap();
+                        hud.ChangeLevelPage(pageArrow);
+                        return;
+                    }
+
                     int clickedLevel = hud.GetClickedLevelIndex(pos);
                     if (clickedLevel >= 0)
                     {

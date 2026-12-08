@@ -293,31 +293,85 @@ namespace SheepCircle
         [Tooltip("Three per level, left to right: the stars that level earned.")]
         [SerializeField] UnityEngine.UI.Image[] levelStars;
         [SerializeField] float levelStarSpacing = 35.5f;
+        [Tooltip("Page arrows under the board: one page is one tile per level.")]
+        [SerializeField] RectTransform levelPrevButton;
+        [SerializeField] RectTransform levelNextButton;
+        [Tooltip("\"2 / 3\" between the arrows.")]
+        [SerializeField] TMP_Text levelPageText;
+
+        int levelPage;
+        int levelSelectBest;
 
         public bool IsLevelSelectActive => levelSelectPanel != null && levelSelectPanel.activeInHierarchy;
 
+        int LevelsPerPage => levelButtonImages != null && levelButtonImages.Length > 0 ? levelButtonImages.Length : 1;
+        /// <summary>The last page with an unlocked level on it.</summary>
+        int LastLevelPage => levelSelectBest / LevelsPerPage;
+
+        /// <summary>Opens level select on the page with the furthest unlocked level.</summary>
         public void ShowLevelSelect(int bestLevel)
         {
             if (levelSelectPanel == null) return;
             levelSelectPanel.SetActive(true);
             if (playHud != null) playHud.SetActive(false);
-            
+
+            levelSelectBest = Mathf.Max(0, bestLevel);
+            levelPage = LastLevelPage;
+            ShowLevelPage();
+        }
+
+        /// <summary>Flips a page; delta is -1 or +1.</summary>
+        public void ChangeLevelPage(int delta)
+        {
+            int page = Mathf.Clamp(levelPage + delta, 0, LastLevelPage);
+            if (page == levelPage) return;
+            TriggerButtonTap(delta < 0 ? levelPrevButton : levelNextButton);
+            levelPage = page;
+            ShowLevelPage();
+        }
+
+        /// <summary>-1 or +1 for a tap on a page arrow, 0 otherwise.</summary>
+        public int GetClickedLevelPageArrow(Vector2 screenPos)
+        {
+            if (!IsLevelSelectActive) return 0;
+            if (Contains(levelPrevButton, screenPos)) return -1;
+            if (Contains(levelNextButton, screenPos)) return 1;
+            return 0;
+        }
+
+        void ShowLevelPage()
+        {
+            int first = levelPage * LevelsPerPage;
+
             if (levelButtonImages != null && levelButtonTexts != null)
             {
                 bool painted = levelOpenSprite != null && levelLockedSprite != null;
                 for (int i = 0; i < levelButtonImages.Length; i++)
                 {
-                    bool unlocked = i <= bestLevel;
+                    int level = first + i;
+                    bool unlocked = level <= levelSelectBest;
+                    if (i < levelButtonTexts.Length && levelButtonTexts[i] != null)
+                        levelButtonTexts[i].text = (level + 1).ToString();
                     if (painted)
                     {
-                        ShowLevelTile(i, unlocked, unlocked ? LevelProgress.StarsFor(i, bestLevel) : 0);
+                        ShowLevelTile(i, unlocked, unlocked ? LevelProgress.StarsFor(level, levelSelectBest) : 0);
                         continue;
                     }
                     if (levelButtonImages[i] != null)
                         levelButtonImages[i].color = unlocked ? unlockedColor : lockedColor;
-                    if (levelButtonTexts[i] != null)
+                    if (i < levelButtonTexts.Length && levelButtonTexts[i] != null)
                         levelButtonTexts[i].color = unlocked ? Color.white : new Color(1f, 1f, 1f, 0.5f);
                 }
+            }
+
+            // Only once a second page exists; until then the board is all there is.
+            bool paged = LastLevelPage > 0;
+            if (levelPrevButton != null) levelPrevButton.gameObject.SetActive(paged && levelPage > 0);
+            if (levelNextButton != null) levelNextButton.gameObject.SetActive(paged && levelPage < LastLevelPage);
+            if (levelPageText != null)
+            {
+                levelPageText.gameObject.SetActive(paged);
+                levelPageText.text = $"{levelPage + 1} / {LastLevelPage + 1}";
             }
         }
 
@@ -379,7 +433,7 @@ namespace SheepCircle
             {
                 if (levelButtonImages[i] != null && RectTransformUtility.RectangleContainsScreenPoint(levelButtonImages[i].rectTransform, screenPos, null))
                 {
-                    return i;
+                    return levelPage * LevelsPerPage + i;
                 }
             }
             return -1;
