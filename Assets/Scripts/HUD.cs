@@ -85,7 +85,7 @@ namespace SheepCircle
             startPanel.SetActive(true);
             if (playHud != null) playHud.SetActive(false);
             SetInGameButtons(false);
-            if (startBestText != null) startBestText.text = $"REKOR  {best}";
+            if (startBestText != null) startBestText.text = $"REKOR {best}";
             UpdateSoundIcon();
         }
 

@@ -1,0 +1,8 @@
+# name x0 y0 x1 y1 in the 1512x2688 frame
+title_logo 231 420 1296 1018
+title_mascot 465 1091 1148 1640
+title_play 164 1711 1346 2174
+title_chip_levels 67 2381 318 2639
+title_chip_sound_on 1192 2379 1446 2639
+title_chip_sound_off 1192 2379 1446 2639
+title_record 376 2189 1138 2421

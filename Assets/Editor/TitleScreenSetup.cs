@@ -8,13 +8,14 @@ using UnityEngine.UI;
 namespace SheepCircle.EditorTools
 {
     /// <summary>
-    /// Builds the title screen into the StartPanel of the open scene: sky and hills,
-    /// bunting, logo, mascot, one large start button, the record pill and the two
-    /// corner buttons (levels, sound).
+    /// Builds the title screen into the StartPanel of the open scene from the
+    /// painted layers in Assets/Art/title (cut by ArtSource/make_title_art.py):
+    /// the meadow with its bunting, the logo, the sheep on the dirt ring, the
+    /// BAŞLA button, the record ribbon (the score is written on it) and the two
+    /// corner buttons (levels, sound; the sound one swaps to its muted drawing).
     ///
-    /// The layout was drawn on a 390x844 phone; the canvas is 1080 wide, so every
-    /// number here is that drawing times 2.77. Logo and mascot share the space left
-    /// between the bunting and the button, so they shrink together on 9:16 screens.
+    /// The logo keeps to the top and the buttons to the bottom of the safe area;
+    /// the meadow covers the screen and the sheep moves and grows with it.
     ///
     /// <see cref="Ensure"/> builds once per layout version, so hand edits in the
     /// scene survive. Bump <see cref="RootName"/> to roll out a new layout, or use
@@ -23,14 +24,12 @@ namespace SheepCircle.EditorTools
     public static class TitleScreenSetup
     {
         const string ArtDir = "Assets/Art";
-        const string RootName = "TitleScreen_v1";
+        const string RootName = "TitleScreen_v2";
+        const string Title = "title/";
         const string TextMaterialPath = ArtDir + "/title_button_text.mat";
 
-        static readonly Color Sky = new Color32(0x8f, 0xd3, 0xf0, 0xff);
-        static readonly Color HillLight = new Color32(0x93, 0xc4, 0x4a, 0xff);
-        static readonly Color HillDark = new Color32(0x7f, 0xb2, 0x3c, 0xff);
-        static readonly Color Ground = new Color32(0x6f, 0xa2, 0x33, 0xff);
-        static readonly Color Brown = new Color32(0x4a, 0x2a, 0x17, 0xff);
+        static readonly Color Sky = new Color32(0x7c, 0xc4, 0xec, 0xff);
+        static readonly Color RecordBrown = new Color32(0x72, 0x3e, 0x1c, 0xff);
         static readonly Color TextShadow = new Color32(0x2c, 0x5a, 0x1c, 0xff);
 
         static readonly Vector2 Middle = new Vector2(0.5f, 0.5f);
@@ -67,18 +66,16 @@ namespace SheepCircle.EditorTools
             ImportArt();
 
             // Check the art before tearing the old screen down.
-            Sprite hill = Load("ui_hill"), cloud = Load("cloud"), bunting = Load("bunting"),
-                   grass = Load("grass_strip"), logo = Load("logo"), mascot = Load("mascot_sheep"),
-                   green = Load("button_green"), pill = Load("ui_pill"), chip = Load("ui_chip"),
-                   levels = Load("ui_icon_levels"), soundOn = Load("ui_icon_sound_on"),
-                   soundOff = Load("ui_icon_sound_off");
+            Sprite bg = LoadBackground(), logo = Load(Title + "title_logo"), mascot = Load(Title + "title_mascot"),
+                   play = Load(Title + "title_play"), record = Load(Title + "title_record"),
+                   levels = Load(Title + "title_chip_levels"), soundOn = Load(Title + "title_chip_sound_on"),
+                   soundOff = Load(Title + "title_chip_sound_off");
 
-            foreach (Sprite s in new[] { hill, cloud, bunting, grass, logo, mascot, green,
-                                         pill, chip, levels, soundOn, soundOff })
+            foreach (Sprite s in new[] { bg, logo, mascot, play, record, levels, soundOn, soundOff })
             {
                 if (s == null)
                 {
-                    Debug.LogWarning($"Sheep Circle: title art missing in {ArtDir}, screen left as it was.");
+                    Debug.LogWarning($"Sheep Circle: title art missing in {ArtDir}/{Title}, screen left as it was.");
                     return false;
                 }
             }
@@ -93,67 +90,54 @@ namespace SheepCircle.EditorTools
 
             // ---------------------------------------------------- backdrop
 
-            var corner = Vector2.zero;
-            Picture("HillLeft", root, hill, HillLight).rectTransform
-                .Place(corner, new Vector2(277f, 426f), new Vector2(1329f, 1329f));
-            Picture("HillRight", root, hill, HillDark).rectTransform
-                .Place(corner, new Vector2(1025f, 260f), new Vector2(1440f, 1440f));
+            // The meadow covers the screen: on phones taller than 9:16 it grows
+            // and loses a little at the sides. The sheep stands on its dirt ring,
+            // so it lives inside the picture and grows with it.
+            Image meadow = Picture("Background", root, bg, Color.white);
+            meadow.rectTransform.Place(Middle, Vector2.zero, new Vector2(FrameW, FrameH) / Scale);
+            var fit = meadow.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fit.aspectRatio = FrameW / FrameH;
 
-            Image ground = Picture("Ground", root, null, Ground);
-            ground.rectTransform.anchorMin = Vector2.zero;
-            ground.rectTransform.anchorMax = new Vector2(1f, 0f);
-            ground.rectTransform.pivot = new Vector2(0.5f, 0f);
-            ground.rectTransform.sizeDelta = new Vector2(0f, 648f);
-
-            Picture("CloudLeft", root, cloud, Color.white).rectTransform
-                .Place(new Vector2(0f, 1f), new Vector2(97f, -434f), SizeFor(cloud, 360f));
-            Picture("CloudRight", root, cloud, Color.white).rectTransform
-                .Place(new Vector2(1f, 1f), new Vector2(-75f, -947f), SizeFor(cloud, 415f));
-
-            SheepCircle.Editor.PortraitMobileAutoSetup.FitEdgeStrip(Picture("Bunting", root, bunting, Color.white), top: true);
-            SheepCircle.Editor.PortraitMobileAutoSetup.FitEdgeStrip(Picture("Grass", root, grass, Color.white), top: false);
+            Image sheep = Picture("Mascot", meadow.transform, mascot, Color.white);
+            sheep.rectTransform.Place(Middle, FromCentre(465f, 1091f, 1148f, 1640f), SizeOf(465f, 1091f, 1148f, 1640f));
 
             // ---------------------------------------------------- content
 
             RectTransform safe = Stretched("SafeArea", root);
             safe.gameObject.AddComponent<SafeAreaFitter>();
 
-            RectTransform hero = Stretched("Hero", safe);
-            hero.offsetMin = new Vector2(0f, 714f);
-            hero.offsetMax = new Vector2(0f, -299f);
+            var top = new Vector2(0.5f, 1f);
+            Picture("Logo", safe, logo, Color.white).rectTransform
+                .Place(top, FromTop(231f, 420f, 1296f, 1018f), SizeOf(231f, 420f, 1296f, 1018f));
 
-            Fill(Picture("Logo", hero, logo, Color.white), 0.53f, 1f, 941f);
-            Fill(Picture("Mascot", hero, mascot, Color.white), 0f, 0.48f, 637f);
+            Image start = Picture("PlayButton", safe, play, Color.white);
+            start.rectTransform.Place(new Vector2(0.5f, 0f), FromBottom(164f, 1711f, 1346f, 2174f),
+                                      SizeOf(164f, 1711f, 1346f, 2174f));
+            GameSceneBuilder.SetMobileButtonDefaults(start.gameObject.AddComponent<MobileButton>(), true);
 
-            var bottomCentre = new Vector2(0.5f, 0f);
+            Image ribbon = Picture("Record", safe, record, Color.white);
+            ribbon.rectTransform.Place(new Vector2(0.5f, 0f), FromBottom(376f, 2189f, 1138f, 2421f),
+                                       SizeOf(376f, 2189f, 1138f, 2421f));
 
-            Image play = Picture("PlayButton", safe, green, Color.white);
-            play.rectTransform.Place(bottomCentre, new Vector2(0f, 534f), new Vector2(831f, 327f));
-            GameSceneBuilder.SetMobileButtonDefaults(play.gameObject.AddComponent<MobileButton>(), true);
+            // Where the drawing had its "REKOR 4": left of the cup, a little high.
+            TextMeshProUGUI best = Text("StartBest", ribbon.transform, "REKOR 0", 62f, RecordBrown);
+            best.fontStyle &= ~FontStyles.Bold;
+            best.enableAutoSizing = true;
+            best.fontSizeMin = 36f;
+            best.fontSizeMax = 62f;
+            best.rectTransform.Place(Middle, new Vector2(-36f, 16f), new Vector2(270f, 70f));
 
-            TextMeshProUGUI label = Text("Label", play.transform, "BAŞLA", 122f, Color.white);
-            label.rectTransform.Place(Middle, new Vector2(0f, 14f), new Vector2(760f, 220f));
-            label.characterSpacing = 2f;
-            label.fontSharedMaterial = ButtonTextMaterial(label.font);
-
-            Image record = Picture("Record", safe, pill, Color.white);
-            record.type = Image.Type.Sliced;
-            record.rectTransform.Place(bottomCentre, new Vector2(0f, 293f), new Vector2(443f, 111f));
-
-            TextMeshProUGUI best = Text("StartBest", record.transform, "REKOR  0", 50f, Brown);
-            best.rectTransform.Place(Middle, Vector2.zero, new Vector2(400f, 90f));
-
-            Image levelsButton = Chip("LevelsButton", safe, chip, levels, 90f,
-                                      new Vector2(0f, 0f), 138f, out _);
-            Image soundButton = Chip("TitleSoundButton", safe, chip, soundOn, 96f,
-                                     new Vector2(1f, 0f), -138f, out Image soundIcon);
+            Image levelsButton = Corner("LevelsButton", safe, levels, 0f, 67f, 2381f, 318f, 2639f);
+            Image soundButton = Corner("TitleSoundButton", safe, soundOn, 1f, 1192f, 2379f, 1446f, 2639f);
 
             var so = new SerializedObject(hud);
-            so.FindProperty("startButton").objectReferenceValue = play.rectTransform;
+            so.FindProperty("startButton").objectReferenceValue = start.rectTransform;
             so.FindProperty("startBestText").objectReferenceValue = best;
             so.FindProperty("levelsButton").objectReferenceValue = levelsButton.rectTransform;
             so.FindProperty("titleSoundButton").objectReferenceValue = soundButton.rectTransform;
-            so.FindProperty("titleSoundIcon").objectReferenceValue = soundIcon;
+            // The whole button swaps between its two drawings.
+            so.FindProperty("titleSoundIcon").objectReferenceValue = soundButton;
             so.FindProperty("titleSoundOnSprite").objectReferenceValue = soundOn;
             so.FindProperty("titleSoundOffSprite").objectReferenceValue = soundOff;
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -161,20 +145,33 @@ namespace SheepCircle.EditorTools
             return true;
         }
 
-        // ------------------------------------------------------------ pieces
+        // ------------------------------------------------------------ layout
 
-        /// <summary>A cream square button with a brown icon, in a bottom corner.</summary>
-        static Image Chip(string name, Transform parent, Sprite plate, Sprite icon, float iconSize,
-                          Vector2 anchor, float x, out Image iconImage)
+        // The art was drawn on a 1512x2688 frame, 1.4 times the 1080x1920 canvas;
+        // every box below is (left, top, right, bottom) in that frame, as
+        // ArtSource/make_title_art.py cut it (see ArtSource/title_layout.txt).
+        const float FrameW = 1512f, FrameH = 2688f, Scale = 1.4f;
+
+        static Vector2 SizeOf(float x0, float y0, float x1, float y1) => new Vector2(x1 - x0, y1 - y0) / Scale;
+
+        static Vector2 FromCentre(float x0, float y0, float x1, float y1) =>
+            new Vector2((x0 + x1) / 2f - FrameW / 2f, FrameH / 2f - (y0 + y1) / 2f) / Scale;
+
+        static Vector2 FromTop(float x0, float y0, float x1, float y1) =>
+            new Vector2((x0 + x1) / 2f - FrameW / 2f, -(y0 + y1) / 2f) / Scale;
+
+        static Vector2 FromBottom(float x0, float y0, float x1, float y1) =>
+            new Vector2((x0 + x1) / 2f - FrameW / 2f, FrameH - (y0 + y1) / 2f) / Scale;
+
+        /// <summary>A bottom-corner button, held to its side of the screen.</summary>
+        static Image Corner(string name, Transform parent, Sprite sprite, float side,
+                            float x0, float y0, float x1, float y1)
         {
-            // The sprite carries an 11 unit drop shadow under a 166 unit face.
-            Image chip = Picture(name, parent, plate, Color.white);
-            chip.type = Image.Type.Sliced;
-            chip.rectTransform.Place(anchor, new Vector2(x, 132.5f), new Vector2(166f, 177f));
+            Image chip = Picture(name, parent, sprite, Color.white);
+            float x = (x0 + x1) / 2f / Scale - side * FrameW / Scale;
+            chip.rectTransform.Place(new Vector2(side, 0f), new Vector2(x, (FrameH - (y0 + y1) / 2f) / Scale),
+                                     SizeOf(x0, y0, x1, y1));
             GameSceneBuilder.SetMobileButtonDefaults(chip.gameObject.AddComponent<MobileButton>());
-
-            iconImage = Picture("Icon", chip.transform, icon, Color.white);
-            iconImage.rectTransform.Place(Middle, new Vector2(0f, 5.5f), new Vector2(iconSize, iconSize));
             return chip;
         }
 
@@ -202,18 +199,6 @@ namespace SheepCircle.EditorTools
             rect.pivot = Middle;
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
-        }
-
-        /// <summary>Centres an image over a vertical slice of its parent.</summary>
-        static void Fill(Image img, float fromY, float toY, float width)
-        {
-            RectTransform rect = img.rectTransform;
-            rect.anchorMin = new Vector2(0.5f, fromY);
-            rect.anchorMax = new Vector2(0.5f, toY);
-            rect.pivot = Middle;
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(width, 0f);
-            img.preserveAspect = true;
         }
 
         internal static RectTransform Stretched(string name, Transform parent)
@@ -277,6 +262,32 @@ namespace SheepCircle.EditorTools
             Import("ui_icon_sound_off", Vector4.zero);
             Import("ui_pill", new Vector4(60f, 60f, 60f, 60f));
             Import("ui_chip", new Vector4(60f, 71f, 60f, 60f));   // left, bottom, right, top
+
+            foreach (string piece in new[] { "title_logo", "title_mascot", "title_play", "title_record",
+                                             "title_chip_levels", "title_chip_sound_on", "title_chip_sound_off" })
+                Import(Title + piece, Vector4.zero);
+        }
+
+        const string BackgroundPath = ArtDir + "/" + Title + "title_bg.jpg";
+
+        /// <summary>The full-screen meadow: compressed, since it is big and has no
+        /// sharp edges, and kept at full size up to 4096.</summary>
+        static Sprite LoadBackground()
+        {
+            if (AssetImporter.GetAtPath(BackgroundPath) is TextureImporter importer
+                && (importer.textureType != TextureImporterType.Sprite || importer.maxTextureSize != 4096
+                    || importer.mipmapEnabled))
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 100f;
+                importer.mipmapEnabled = false;
+                importer.maxTextureSize = 4096;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(BackgroundPath);
         }
 
         internal static void Import(string name, Vector4 border)
