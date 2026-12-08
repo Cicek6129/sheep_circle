@@ -21,6 +21,8 @@ namespace SheepCircle.Editor
         const string FlagKey = "SheepCircle.PreviewActive";
         const string InputKey = "SheepCircle.PreviewInputMode";
         const string OutDirKey = "SheepCircle.PreviewOutDir";
+        const string ThemeKey = "SheepCircle.PreviewTheme";
+        const string CompleteKey = "SheepCircle.PreviewComplete";
 
         static string RequestPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_request.txt");
         static string LogPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_log.txt");
@@ -35,6 +37,8 @@ namespace SheepCircle.Editor
         {
             new Step { time = 1.5f, action = "shot:1_title" },
             new Step { time = 2.0f, action = "tap" },
+            // Optional (request line 2 "theme=N"): show that board theme.
+            new Step { time = 2.6f, action = "theme" },
             new Step { time = 3.5f, action = "shot:2_game" },
             // A quick burst, to see the walk cycle step from frame to frame.
             new Step { time = 3.6f, action = "shot:2b_walk" },
@@ -110,6 +114,12 @@ namespace SheepCircle.Editor
             {
                 string[] lines = File.ReadAllLines(RequestPath);
                 string outDir = lines.Length > 0 ? lines[0].Trim() : "";
+                int theme = -1;
+                if (lines.Length > 1 && lines[1].Trim().StartsWith("theme="))
+                    int.TryParse(lines[1].Trim().Substring(6), out theme);
+                SessionState.SetInt(ThemeKey, theme);
+                // "complete": clear the level at once, to look at its card.
+                SessionState.SetBool(CompleteKey, Array.Exists(lines, l => l.Trim() == "complete"));
                 File.Delete(RequestPath);
                 if (string.IsNullOrEmpty(outDir)) { Log("request had no output folder"); return; }
 
@@ -213,6 +223,17 @@ namespace SheepCircle.Editor
                     ScreenCapture.CaptureScreenshot(path);
                     Log($"t={t:0.0} screenshot {path}");
                 }
+                else if (step.action == "theme")
+                {
+                    int theme = SessionState.GetInt(ThemeKey, -1);
+                    var themes = UnityEngine.Object.FindFirstObjectByType<MapThemes>();
+                    if (theme >= 0 && themes != null)
+                    {
+                        themes.Apply(theme);
+                        Log($"t={t:0.0} theme {theme}");
+                    }
+                    if (SessionState.GetBool(CompleteKey, false)) ForceLevelComplete();
+                }
                 else if (step.action == "finish")
                 {
                     Log("finishing");
@@ -223,6 +244,20 @@ namespace SheepCircle.Editor
             {
                 Log("step failed: " + e);
             }
+        }
+
+        /// <summary>Clears the current level as if every animal got through, two of them perfectly.</summary>
+        static void ForceLevelComplete()
+        {
+            var gm = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            if (gm == null) return;
+            const BindingFlags f = BindingFlags.Instance | BindingFlags.NonPublic;
+            Type t = typeof(GameManager);
+            int total = (int)(t.GetField("totalRegularToSend", f)?.GetValue(gm) ?? 8);
+            t.GetField("animalsPlaced", f)?.SetValue(gm, total);
+            t.GetField("perfectsThisLevel", f)?.SetValue(gm, 2);
+            t.GetMethod("LevelCompleted", f)?.Invoke(gm, null);
+            Log("forced level complete");
         }
 
         static void SendMouse(bool down)

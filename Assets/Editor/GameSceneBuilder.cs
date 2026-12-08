@@ -123,11 +123,15 @@ namespace SheepCircle.EditorTools
             // Call all the other setup helpers in the correct order
             SceneSetupHelper.SetupLevelUI();
             AudioSetupHelper.InjectAudio();
+            SfxSetup.SetupAndSave();
             KnockoutSetupHelper.Setup();
             WalkSetupHelper.SetupAndSave();
             DecorSetupHelper.Setup();
             TitleScreenSetup.BuildAndSave();
             GameOverSetup.BuildAndSave();
+            LevelCompleteSetup.BuildAndSave();
+            MapThemeSetup.BuildAndSave();
+            FontSetup.SetupAndSave();
 
             var sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(AssetDatabase.GetAssetPath(sceneAsset), true) };

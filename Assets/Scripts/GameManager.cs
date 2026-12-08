@@ -24,6 +24,8 @@ namespace SheepCircle
         [SerializeField] Transform animalParent;
         [SerializeField] HUD hud;
         [SerializeField] new Camera camera;
+        [Tooltip("Seasons of the board, changing every few levels.")]
+        [SerializeField] MapThemes mapThemes;
 
         [Header("Animals")]
         [SerializeField] AnimalKind[] kinds;
@@ -275,15 +277,23 @@ namespace SheepCircle
                     Vector2 pos = pointer.position.ReadValue();
                     if (hud.IsPointerOverNextLevelButton(pos))
                     {
-                        hud.TriggerButtonTap(hud.GetComponentInChildren<RectTransform>());
-                        // Find and tap the next level button's MobileButton
-                        var nlBtn = hud.transform.Find("LevelComplete")?.Find("NextLevelButton");
-                        if (nlBtn != null)
-                        {
-                            var mb = nlBtn.GetComponent<MobileButton>();
-                            if (mb != null) mb.Tap();
-                        }
+                        hud.TriggerButtonTap(hud.NextLevelButton);
                         LoadLevel(currentLevel + 1);
+                    }
+                    else if (hud.IsPointerOverLevelCompleteReplayButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteReplayButton);
+                        LoadLevel(currentLevel);
+                    }
+                    else if (hud.IsPointerOverLevelCompleteLevelsButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteLevelsButton);
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    }
+                    else if (hud.IsPointerOverLevelCompleteMenuButton(pos))
+                    {
+                        hud.TriggerButtonTap(hud.LevelCompleteMenuButton);
+                        GoToTitle();
                     }
                 }
                 return;
@@ -333,7 +343,12 @@ namespace SheepCircle
 
         void LoadLevel(int level)
         {
+            // A quick retry cuts the game-over tune short; a level-complete tune
+            // is left to ring into the next level.
+            if (gameOver && AudioManager.Instance != null) AudioManager.Instance.StopJingle();
+
             currentLevel = level;
+            if (mapThemes != null) mapThemes.ApplyForLevel(level);
             animalsPlaced = 0;
             perfectsThisLevel = 0;
             regularAnimalsCreated = 0;
@@ -498,7 +513,8 @@ namespace SheepCircle
                 earnedStars = 2;
 
             hud.SetBest(best);
-            hud.ShowLevelComplete(currentLevel + 1, earnedStars);
+            hud.ShowLevelComplete(currentLevel + 1, earnedStars, animalsPlaced, totalRegularToSend, perfectsThisLevel);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelComplete();
         }
 
         // ----------------------------------------------------------- input
@@ -541,7 +557,7 @@ namespace SheepCircle
             if (cooldownTimer > 0f) return;
             if (entryLane == null || !entryLane.HasWaiting) return;
 
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayTap();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayRelease();
 
             Animal animal = entryLane.Dequeue();
             if (animal == null) return;
@@ -651,7 +667,7 @@ namespace SheepCircle
                         }
                     }
 
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayScore();
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaced(animalsPlaced + 1);
                     animalsPlaced++;
                     hud.SetProgress(animalsPlaced, totalRegularToSend);
                     hud.SetScore(animalsPlaced);
@@ -853,6 +869,7 @@ namespace SheepCircle
             Sprite victim = a.koSprite != null && !a.isShepherd ? a.koSprite
                           : b.koSprite != null ? b.koSprite : a.koSprite;
             hud.ShowGameOver(who, animalsPlaced, totalRegularToSend, currentLevel + 1, victim);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayGameOver();
         }
 
         /// <summary>The kinds are named without Turkish letters in the scene
@@ -875,8 +892,10 @@ namespace SheepCircle
         void GoToTitle()
         {
             gameOver = false;
+            levelComplete = false;
             waitingToStart = true;
             hud.HideGameOver();
+            hud.HideLevelComplete();
             hud.ShowStart(PlayerPrefs.GetInt(BestLevelKey, 0));
         }
 

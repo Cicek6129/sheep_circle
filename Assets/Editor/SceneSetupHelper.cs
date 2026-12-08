@@ -47,7 +47,7 @@ namespace SheepCircle
             levelRect.anchoredPosition = new Vector2(0f, -10f);
             levelRect.sizeDelta = new Vector2(400f, 60f);
             var levelTMP = levelGO.AddComponent<TextMeshProUGUI>();
-            levelTMP.text = "LEVEL 1";
+            levelTMP.text = "SEVİYE 1";
             levelTMP.fontSize = 36;
             levelTMP.alignment = TextAlignmentOptions.Center;
             levelTMP.color = Color.white;
@@ -87,7 +87,7 @@ namespace SheepCircle
             lcTitleRect.anchoredPosition = new Vector2(0f, 40f);
             lcTitleRect.sizeDelta = new Vector2(600f, 120f);
             var lcTitleTMP = lcTitleGO.AddComponent<TextMeshProUGUI>();
-            lcTitleTMP.text = "LEVEL TAMAMLANDI!";
+            lcTitleTMP.text = "SEVİYE TAMAMLANDI!";
             lcTitleTMP.fontSize = 48;
             lcTitleTMP.alignment = TextAlignmentOptions.Center;
             lcTitleTMP.color = new Color(0.2f, 1f, 0.3f, 1f);

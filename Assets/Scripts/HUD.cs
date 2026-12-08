@@ -63,6 +63,15 @@ namespace SheepCircle
         [Tooltip("Stars shown on the level-complete panel.")]
         [SerializeField] UnityEngine.UI.Image[] stars;
 
+        [Header("Level Complete Card")]
+        [SerializeField] TMP_Text levelCompletePlaced;
+        [SerializeField] TMP_Text levelCompletePerfect;
+        [SerializeField] RectTransform levelCompleteReplayButton;
+        [SerializeField] RectTransform levelCompleteLevelsButton;
+        [SerializeField] RectTransform levelCompleteMenuButton;
+
+        static readonly Color StarOff = new Color(0.42f, 0.38f, 0.36f, 0.85f);
+
         void Update()
         {
             // The start button's idle pulse is now handled by MobileButton.
@@ -120,7 +129,7 @@ namespace SheepCircle
 
         public void SetLevel(int level)
         {
-            if (levelText != null) levelText.text = $"LEVEL {level}";
+            if (levelText != null) levelText.text = $"SEVİYE {level}";
         }
 
         public void SetProgress(int placed, int total)
@@ -128,20 +137,28 @@ namespace SheepCircle
             if (progressText != null) progressText.text = $"{placed} / {total}";
         }
 
-        public void ShowLevelComplete(int level, int earnedStars)
+        /// <param name="perfects">Animals slotted in with a perfect gap.</param>
+        public void ShowLevelComplete(int level, int earnedStars, int placed, int total, int perfects)
         {
             if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
-            if (levelCompleteTitle != null) levelCompleteTitle.text = $"LEVEL {level} TAMAMLANDI!";
-            
+            // Like the game-over card, it carries its own numbers and ways on.
+            SetInGameButtons(false);
+            if (playHud != null) playHud.SetActive(false);
+
+            if (levelCompleteTitle != null) levelCompleteTitle.text = $"Seviye {level} tamamlandı";
+            if (levelCompletePlaced != null) levelCompletePlaced.text = $"{placed} / {total}";
+            if (levelCompletePerfect != null) levelCompletePerfect.text = perfects.ToString();
+
             if (stars != null)
             {
                 for (int i = 0; i < stars.Length; i++)
                 {
-                    if (stars[i] != null)
-                    {
-                        // Gold if earned, dark grey if empty
-                        stars[i].color = (i < earnedStars) ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.8f);
-                    }
+                    if (stars[i] == null) continue;
+                    bool earned = i < earnedStars;
+                    stars[i].color = earned ? Color.white : StarOff;
+                    // Earned stars pop in one after another; the others just sit there.
+                    stars[i].rectTransform.localScale = earned ? Vector3.zero : Vector3.one;
+                    if (earned) StartCoroutine(PopStar(stars[i].rectTransform, 0.25f + 0.22f * i));
                 }
             }
 
@@ -149,8 +166,25 @@ namespace SheepCircle
                 StartCoroutine(AnimatePanelIn(levelCompleteCanvasGroup, levelCompletePanel.GetComponent<RectTransform>()));
         }
 
+        IEnumerator PopStar(RectTransform star, float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            const float duration = 0.35f;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float k = t / duration;
+                // Overshoot to 1.25, settle back to 1.
+                float scale = k < 0.6f ? Mathf.Lerp(0f, 1.25f, k / 0.6f) : Mathf.Lerp(1.25f, 1f, (k - 0.6f) / 0.4f);
+                if (star == null) yield break;
+                star.localScale = Vector3.one * scale;
+                yield return null;
+            }
+            if (star != null) star.localScale = Vector3.one;
+        }
+
         public void HideLevelComplete()
         {
+            bool wasUp = IsLevelCompleteUp;
             if (levelCompleteCanvasGroup != null)
             {
                 levelCompleteCanvasGroup.alpha = 0f;
@@ -158,7 +192,26 @@ namespace SheepCircle
                 levelCompleteCanvasGroup.blocksRaycasts = false;
             }
             if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
+            if (!wasUp || IsTitleUp) return;
+            SetInGameButtons(true);
+            if (playHud != null) playHud.SetActive(true);
         }
+
+        bool IsLevelCompleteUp => levelCompletePanel != null && levelCompletePanel.activeInHierarchy;
+
+        public RectTransform NextLevelButton => nextLevelButton;
+        public RectTransform LevelCompleteReplayButton => levelCompleteReplayButton;
+        public RectTransform LevelCompleteLevelsButton => levelCompleteLevelsButton;
+        public RectTransform LevelCompleteMenuButton => levelCompleteMenuButton;
+
+        public bool IsPointerOverLevelCompleteReplayButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteReplayButton, screenPos);
+
+        public bool IsPointerOverLevelCompleteLevelsButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteLevelsButton, screenPos);
+
+        public bool IsPointerOverLevelCompleteMenuButton(Vector2 screenPos) =>
+            IsLevelCompleteUp && Contains(levelCompleteMenuButton, screenPos);
 
         // ----------------------------------------------------------- game over
 
@@ -256,7 +309,7 @@ namespace SheepCircle
         {
             if (levelSelectPanel == null) return;
             levelSelectPanel.SetActive(false);
-            if (playHud != null && !IsTitleUp && !IsGameOverUp) playHud.SetActive(true);
+            if (playHud != null && !IsTitleUp && !IsGameOverUp && !IsLevelCompleteUp) playHud.SetActive(true);
         }
 
         /// <summary>True for a tap on the dimmed backdrop, outside the level card.</summary>

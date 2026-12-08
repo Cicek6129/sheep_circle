@@ -143,6 +143,12 @@ namespace SheepCircle.Editor
                     modified |= SheepCircle.EditorTools.GameOverSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.WalkSetupHelper.Ensure(
                         Object.FindFirstObjectByType<GameManager>());
+                    modified |= SheepCircle.EditorTools.MapThemeSetup.Ensure(
+                        Object.FindFirstObjectByType<GameManager>());
+                    modified |= SheepCircle.EditorTools.SfxSetup.Ensure(
+                        Object.FindFirstObjectByType<AudioManager>());
+                    modified |= SheepCircle.EditorTools.LevelCompleteSetup.Ensure(hud);
+                    modified |= SheepCircle.EditorTools.FontSetup.Ensure(hud);
                 }
 
                 var allTMPs = hud.GetComponentsInChildren<TextMeshProUGUI>(true);
