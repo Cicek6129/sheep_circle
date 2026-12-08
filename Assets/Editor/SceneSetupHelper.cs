@@ -91,7 +91,7 @@ namespace SheepCircle
             lcTitleTMP.fontSize = 48;
             lcTitleTMP.alignment = TextAlignmentOptions.Center;
             lcTitleTMP.color = new Color(0.2f, 1f, 0.3f, 1f);
-            lcTitleTMP.enableWordWrapping = true;
+            lcTitleTMP.textWrappingMode = TMPro.TextWrappingModes.Normal;
             lcTitleTMP.enableAutoSizing = true;
             lcTitleTMP.fontSizeMin = 28f;
             lcTitleTMP.fontSizeMax = 48f;

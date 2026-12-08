@@ -112,3 +112,9 @@ InitTestScene*.unity*
 **/Builds/
 **/Logs/
 **/UserSettings/
+
+# Android signing - never commit
+*.keystore
+*.jks
+*.keystore.meta
+*.jks.meta

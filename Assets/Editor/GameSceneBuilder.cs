@@ -376,28 +376,28 @@ namespace SheepCircle.EditorTools
             Sprite wood = LoadSprite("panel_wood");
             Sprite green = LoadSprite("button_green");
 
-            const float GOCardWidth = 600f;
+            const float GOCardWidth = 760f;
             float goCardH = GOCardWidth / Aspect(wood, 1.39f);
 
             var goCard = NewImage("Card", panel.transform, wood, new Color(1f, 1f, 1f, 0.97f));
             Anchor(goCard.rectTransform, Middle, new Vector2(0f, 40f), new Vector2(GOCardWidth, goCardH));
 
             var title = NewText("Title", goCard.transform, "", 60f, new Color(1f, 0.83f, 0.35f));
-            Anchor(title.rectTransform, Middle, new Vector2(0f, goCardH * 0.25f), new Vector2(GOCardWidth - 60f, 140f));
+            Anchor(title.rectTransform, Middle, new Vector2(0f, goCardH * 0.22f), new Vector2(GOCardWidth - 170f, 150f));
             title.fontStyle = FontStyles.Bold;
-            title.enableWordWrapping = true;
+            title.textWrappingMode = TMPro.TextWrappingModes.Normal;
             title.enableAutoSizing = true;
             title.fontSizeMin = 28f;
             title.fontSizeMax = 60f;
 
             var bodyText = NewText("Body", goCard.transform, "", 42f, Color.white);
-            Anchor(bodyText.rectTransform, Middle, new Vector2(0f, -goCardH * 0.05f), new Vector2(GOCardWidth - 60f, 100f));
+            Anchor(bodyText.rectTransform, Middle, new Vector2(0f, -goCardH * 0.06f), new Vector2(GOCardWidth - 170f, 90f));
 
             // Retry button (green, with MobileButton)
             const float RetryBtnWidth = 380f;
             float retryBtnH = RetryBtnWidth / Aspect(green, 2.9f);
             var retryBtn = NewImage("RetryButton", goCard.transform, green, Color.white);
-            Anchor(retryBtn.rectTransform, Middle, new Vector2(0f, -goCardH * 0.32f), new Vector2(RetryBtnWidth, retryBtnH));
+            Anchor(retryBtn.rectTransform, Middle, new Vector2(0f, -goCardH * 0.28f), new Vector2(RetryBtnWidth, retryBtnH));
             var retryMB = retryBtn.gameObject.AddComponent<MobileButton>();
             SetMobileButtonDefaults(retryMB);
 
@@ -518,7 +518,7 @@ namespace SheepCircle.EditorTools
             float inner = CardWidth - 70f;
 
             var how = NewText("How", card.transform,
-                              "Yola tıkla, sıradaki\nhayvan çembere girsin", 40f,
+                              "Dokun, sıradaki\nhayvan çembere girsin", 40f,
                               new Color(1f, 0.97f, 0.90f));
             how.fontStyle = FontStyles.Bold;
             Anchor(how.rectTransform, Middle, new Vector2(0f, cardH * 0.22f), new Vector2(inner, 150f));

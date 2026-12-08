@@ -35,7 +35,7 @@ namespace SheepCircle.Editor
 
             bool modified = false;
 
-            // 1. Setup Camera.main for Portrait World Width = 13.0
+            // 1. Setup Camera.main for Portrait World Width = 9.4
             Camera cam = Camera.main;
             if (cam == null) cam = Object.FindFirstObjectByType<Camera>();
             if (cam != null)
@@ -46,10 +46,10 @@ namespace SheepCircle.Editor
                     scaler = cam.gameObject.AddComponent<MobileCameraScaler>();
                     modified = true;
                 }
-                if (!Mathf.Approximately(scaler.targetWorldWidth, 13.0f) ||
+                if (!Mathf.Approximately(scaler.targetWorldWidth, 9.4f) ||
                     !Mathf.Approximately(scaler.targetWorldHeight, 16.0f))
                 {
-                    scaler.targetWorldWidth = 13.0f;
+                    scaler.targetWorldWidth = 9.4f;
                     scaler.targetWorldHeight = 16.0f;
                     modified = true;
                 }
@@ -92,8 +92,8 @@ namespace SheepCircle.Editor
                     levelText.anchorMin = new Vector2(0.5f, 1f);
                     levelText.anchorMax = new Vector2(0.5f, 1f);
                     levelText.pivot = new Vector2(0.5f, 1f);
-                    levelText.anchoredPosition = new Vector2(0f, -60f);
-                    levelText.sizeDelta = new Vector2(500f, 60f);
+                    levelText.anchoredPosition = new Vector2(0f, -40f);
+                    levelText.sizeDelta = new Vector2(500f, 50f);
                     modified = true;
                 }
 
@@ -104,10 +104,15 @@ namespace SheepCircle.Editor
                     progText.anchorMin = new Vector2(0.5f, 1f);
                     progText.anchorMax = new Vector2(0.5f, 1f);
                     progText.pivot = new Vector2(0.5f, 1f);
-                    progText.anchoredPosition = new Vector2(0f, -120f);
+                    progText.anchoredPosition = new Vector2(0f, -215f);
                     progText.sizeDelta = new Vector2(500f, 50f);
                     modified = true;
                 }
+
+                // Score and best sit between the two: level, then the big number,
+                // then progress, then the record - one column, nothing overlapping.
+                modified |= PlaceTopCenter(playHud.transform.Find("Score") as RectTransform, -90f, new Vector2(600f, 130f));
+                modified |= PlaceTopCenter(playHud.transform.Find("Best") as RectTransform, -270f, new Vector2(600f, 50f));
 
                 // Hint -> bottom center
                 var hint = playHud.transform.Find("Hint") as RectTransform;
@@ -148,7 +153,7 @@ namespace SheepCircle.Editor
                     // Enable auto-wrapping and sizing for titles so they never overflow horizontally
                     if (tmp.fontSize > 45f)
                     {
-                        tmp.enableWordWrapping = true;
+                        tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
                         tmp.enableAutoSizing = true;
                         tmp.fontSizeMin = 28f;
                         tmp.fontSizeMax = tmp.fontSize;
@@ -173,7 +178,7 @@ namespace SheepCircle.Editor
                         var tmp = goTitle.GetComponent<TextMeshProUGUI>();
                         if (tmp != null)
                         {
-                            tmp.enableWordWrapping = true;
+                            tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
                             tmp.enableAutoSizing = true;
                             tmp.fontSizeMin = 32f;
                             tmp.fontSizeMax = 72f;
@@ -194,7 +199,7 @@ namespace SheepCircle.Editor
                         var tmp = goBody.GetComponent<TextMeshProUGUI>();
                         if (tmp != null)
                         {
-                            tmp.enableWordWrapping = true;
+                            tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
                             tmp.enableAutoSizing = true;
                             tmp.fontSizeMin = 24f;
                             tmp.fontSizeMax = 44f;
@@ -219,7 +224,7 @@ namespace SheepCircle.Editor
                         var tmp = lcTitle.GetComponent<TextMeshProUGUI>();
                         if (tmp != null)
                         {
-                            tmp.enableWordWrapping = true;
+                            tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
                             tmp.enableAutoSizing = true;
                             tmp.fontSizeMin = 32f;
                             tmp.fontSizeMax = 64f;
@@ -239,7 +244,7 @@ namespace SheepCircle.Editor
                         var tmp = lcSub.GetComponent<TextMeshProUGUI>();
                         if (tmp != null)
                         {
-                            tmp.enableWordWrapping = true;
+                            tmp.textWrappingMode = TMPro.TextWrappingModes.Normal;
                             tmp.enableAutoSizing = true;
                             tmp.fontSizeMin = 24f;
                             tmp.fontSizeMax = 36f;
@@ -265,6 +270,8 @@ namespace SheepCircle.Editor
                 var goPanel2 = hud.transform.Find("GameOver");
                 if (goPanel2 != null)
                 {
+                    modified |= FitGameOverCard(goPanel2.Find("Card") as RectTransform);
+
                     var retryBtn = goPanel2.Find("Card/RetryButton") as RectTransform;
                     if (retryBtn == null) retryBtn = goPanel2.Find("RetryButton") as RectTransform;
                     if (retryBtn != null)
@@ -279,10 +286,103 @@ namespace SheepCircle.Editor
                 }
             }
 
+            // 8. The title card is a touch game now: there is no road to click.
+            if (hud != null)
+            {
+                foreach (var tmp in hud.GetComponentsInChildren<TextMeshProUGUI>(true))
+                {
+                    const string how = "Dokun, sıradaki\nhayvan çembere girsin";
+                    if (tmp.name == "How" && tmp.text != how)
+                    {
+                        tmp.text = how;
+                        modified = true;
+                    }
+                }
+            }
+
+            // 9. The bunting and grass strips are 1024px art on a 1080px canvas. Tiled,
+            // they leave a gap at the seam and at the edge, because the art carries
+            // about 10px of transparent margin on each side.
+            if (hud != null)
+            {
+                foreach (var img in hud.GetComponentsInChildren<Image>(true))
+                {
+                    if (img.name == "Bunting") modified |= FitEdgeStrip(img, top: true);
+                    else if (img.name == "Grass") modified |= FitEdgeStrip(img, top: false);
+                }
+            }
+
             if (modified && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 EditorSceneManager.MarkSceneDirty(scene);
             }
+        }
+
+        /// <summary>
+        /// Stretches an edge strip a little wider than the screen, so the art's own
+        /// margins fall outside it, at its natural proportions.
+        /// </summary>
+        static bool FitEdgeStrip(Image img, bool top)
+        {
+            if (img.sprite == null) return false;
+
+            const float overscan = 24f;
+            const float canvasWidth = 1080f;
+            var rect = img.rectTransform;
+
+            img.type = Image.Type.Simple;
+            img.preserveAspect = false;
+
+            rect.anchorMin = new Vector2(0f, top ? 1f : 0f);
+            rect.anchorMax = new Vector2(1f, top ? 1f : 0f);
+            rect.pivot = new Vector2(0.5f, top ? 1f : 0f);
+            rect.anchoredPosition = Vector2.zero;
+
+            float width = canvasWidth + overscan;
+            float height = width * img.sprite.rect.height / img.sprite.rect.width;
+            rect.sizeDelta = new Vector2(overscan, height);
+            return true;
+        }
+
+        /// <summary>Anchors a HUD element to the top centre at a fixed offset.</summary>
+        static bool PlaceTopCenter(RectTransform rect, float y, Vector2 size)
+        {
+            if (rect == null) return false;
+
+            rect.anchorMin = new Vector2(0.5f, 1f);
+            rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = new Vector2(0f, y);
+            rect.sizeDelta = size;
+            return true;
+        }
+
+        /// <summary>
+        /// Widens the game-over card so its text clears the wooden frame, and lays the
+        /// title, body and retry button out as fractions of the card height so they
+        /// stay inside the border at any size.
+        /// </summary>
+        static bool FitGameOverCard(RectTransform card)
+        {
+            if (card == null || card.sizeDelta.y <= 0f) return false;
+
+            const float width = 760f;
+            float ratio = card.sizeDelta.x / card.sizeDelta.y;
+            float h = width / ratio;
+            card.sizeDelta = new Vector2(width, h);
+
+            Place(card.Find("Title") as RectTransform, h * 0.22f, new Vector2(width - 170f, 150f));
+            Place(card.Find("Body") as RectTransform, -h * 0.06f, new Vector2(width - 170f, 90f));
+            Place(card.Find("RetryButton") as RectTransform, -h * 0.28f, null);
+            return true;
+        }
+
+        static void Place(RectTransform rect, float y, Vector2? size)
+        {
+            if (rect == null) return;
+
+            rect.anchoredPosition = new Vector2(0f, y);
+            if (size.HasValue) rect.sizeDelta = size.Value;
         }
     }
 }

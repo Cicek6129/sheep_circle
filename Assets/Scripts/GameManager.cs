@@ -100,7 +100,9 @@ namespace SheepCircle
         bool shepherdCreatedThisLevel;
         bool gameOver;
         bool levelComplete;
+        bool levelClearedThisFrame;
         bool waitingToStart;
+        LevelData currentData;
         int explicitQueueSpawnIndex;
 
         public RingGeometry Geometry => geometry;
@@ -153,7 +155,9 @@ namespace SheepCircle
 
         void Update()
         {
-            float dt = Time.deltaTime;
+            // Clamped so a hitch or coming back from the home screen cannot throw
+            // an animal across the ring in one step and skip past a crash.
+            float dt = Mathf.Min(Time.deltaTime, 0.05f);
 
             Pointer pointer = Pointer.current;
             if (pointer != null && pointer.press.wasPressedThisFrame && hud != null)
@@ -214,6 +218,12 @@ namespace SheepCircle
                 else if (!waitingToStart && !gameOver && !levelComplete)
                 {
                     hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    return;
+                }
+                else if (waitingToStart)
+                {
+                    // Back on the title card leaves the app, as Android users expect.
+                    Application.Quit();
                     return;
                 }
             }
@@ -289,6 +299,9 @@ namespace SheepCircle
             CheckCrashes();
             ClearFrameFlags();
 
+            if (levelClearedThisFrame && !gameOver) LevelCompleted();
+            levelClearedThisFrame = false;
+
             cooldownTimer = Mathf.Max(0f, cooldownTimer - dt);
         }
 
@@ -315,8 +328,11 @@ namespace SheepCircle
 
             if (entryLane != null) entryLane.Clear();
 
-            LevelData data = GetLevelData(level);
-            
+            // Cached: beyond the authored levels GetLevelData builds a new object
+            // each call, which would otherwise be garbage every frame.
+            LevelData data = currentData = GetLevelData(level);
+            levelClearedThisFrame = false;
+
             explicitQueueSpawnIndex = 0;
             if (data.explicitQueueAnimals != null && data.explicitQueueAnimals.Length > 0)
             {
@@ -517,7 +533,7 @@ namespace SheepCircle
             cooldownTimer = Mathf.Max(releaseCooldown, animal.MergeSeconds(geometry) + 0.06f);
 
             // Refill the queue with the next waiting animal.
-            RefillQueue(GetLevelData(currentLevel));
+            RefillQueue(currentData);
         }
 
         // ----------------------------------------------------------- kind picking
@@ -563,8 +579,9 @@ namespace SheepCircle
 
         void TickAnimals(float dt)
         {
-            LevelData data = GetLevelData(currentLevel);
-            float ringSpeed = data.ringSpeed;
+            // The title card ticks the idle ring before any level is loaded.
+            if (currentData == null) currentData = GetLevelData(currentLevel);
+            float ringSpeed = currentData.ringSpeed;
             finished.Clear();
 
             for (int i = 0; i < animals.Count; i++)
@@ -632,9 +649,11 @@ namespace SheepCircle
                             break;
                         }
                     }
+                    // Declared after this frame's crash check, so a landing that
+                    // is also a collision ends the round instead of clearing it.
                     if (!anyEntering)
                     {
-                        LevelCompleted();
+                        levelClearedThisFrame = true;
                     }
                 }
             }
