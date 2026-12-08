@@ -66,7 +66,7 @@ namespace SheepCircle.EditorTools
             ImportArt();
 
             // Check the art before tearing the old screen down.
-            Sprite bg = LoadBackground(), logo = Load(Title + "title_logo"), mascot = Load(Title + "title_mascot"),
+            Sprite bg = LoadPicture(BackgroundPath), logo = Load(Title + "title_logo"), mascot = Load(Title + "title_mascot"),
                    play = Load(Title + "title_play"), record = Load(Title + "title_record"),
                    levels = Load(Title + "title_chip_levels"), soundOn = Load(Title + "title_chip_sound_on"),
                    soundOff = Load(Title + "title_chip_sound_off");
@@ -270,11 +270,11 @@ namespace SheepCircle.EditorTools
 
         const string BackgroundPath = ArtDir + "/" + Title + "title_bg.jpg";
 
-        /// <summary>The full-screen meadow: compressed, since it is big and has no
-        /// sharp edges, and kept at full size up to 4096.</summary>
-        static Sprite LoadBackground()
+        /// <summary>A full-screen painting (jpg): compressed, since it is big and
+        /// has no sharp edges, and kept at full size up to 4096.</summary>
+        internal static Sprite LoadPicture(string path)
         {
-            if (AssetImporter.GetAtPath(BackgroundPath) is TextureImporter importer
+            if (AssetImporter.GetAtPath(path) is TextureImporter importer
                 && (importer.textureType != TextureImporterType.Sprite || importer.maxTextureSize != 4096
                     || importer.mipmapEnabled))
             {
@@ -287,7 +287,7 @@ namespace SheepCircle.EditorTools
                 importer.wrapMode = TextureWrapMode.Clamp;
                 importer.SaveAndReimport();
             }
-            return AssetDatabase.LoadAssetAtPath<Sprite>(BackgroundPath);
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         internal static void Import(string name, Vector4 border)

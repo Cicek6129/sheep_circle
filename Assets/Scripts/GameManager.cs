@@ -512,6 +512,8 @@ namespace SheepCircle
             else if (perfectsThisLevel > 0)
                 earnedStars = 2;
 
+            LevelProgress.SaveStars(currentLevel, earnedStars);
+
             hud.SetBest(best);
             hud.ShowLevelComplete(currentLevel + 1, earnedStars, animalsPlaced, totalRegularToSend, perfectsThisLevel);
             if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelComplete();

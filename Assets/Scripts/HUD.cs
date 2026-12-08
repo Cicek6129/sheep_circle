@@ -283,6 +283,16 @@ namespace SheepCircle
         [SerializeField] TMP_Text[] levelButtonTexts;
         [SerializeField] Color unlockedColor = Color.white;
         [SerializeField] Color lockedColor = new Color(0.3f, 0.3f, 0.3f, 0.8f);
+        [Tooltip("Painted tiles; when set they replace the tint above.")]
+        [SerializeField] Sprite levelOpenSprite;
+        [SerializeField] Sprite levelLockedSprite;
+        [SerializeField] Material levelOpenText;
+        [SerializeField] Material levelLockedText;
+        [SerializeField] Color levelOpenTextColor = new Color32(0xff, 0xf8, 0xdc, 0xff);
+        [SerializeField] Color levelLockedTextColor = new Color32(0xf0, 0xd4, 0xa5, 0xff);
+        [Tooltip("Three per level, left to right: the stars that level earned.")]
+        [SerializeField] UnityEngine.UI.Image[] levelStars;
+        [SerializeField] float levelStarSpacing = 35.5f;
 
         public bool IsLevelSelectActive => levelSelectPanel != null && levelSelectPanel.activeInHierarchy;
 
@@ -294,14 +304,49 @@ namespace SheepCircle
             
             if (levelButtonImages != null && levelButtonTexts != null)
             {
+                bool painted = levelOpenSprite != null && levelLockedSprite != null;
                 for (int i = 0; i < levelButtonImages.Length; i++)
                 {
                     bool unlocked = i <= bestLevel;
+                    if (painted)
+                    {
+                        ShowLevelTile(i, unlocked, unlocked ? LevelProgress.StarsFor(i, bestLevel) : 0);
+                        continue;
+                    }
                     if (levelButtonImages[i] != null)
                         levelButtonImages[i].color = unlocked ? unlockedColor : lockedColor;
                     if (levelButtonTexts[i] != null)
                         levelButtonTexts[i].color = unlocked ? Color.white : new Color(1f, 1f, 1f, 0.5f);
                 }
+            }
+        }
+
+        /// <summary>A green tile with its stars, or a wooden one with a lock.</summary>
+        void ShowLevelTile(int i, bool unlocked, int stars)
+        {
+            if (levelButtonImages[i] != null)
+            {
+                levelButtonImages[i].sprite = unlocked ? levelOpenSprite : levelLockedSprite;
+                levelButtonImages[i].color = Color.white;
+            }
+            if (i < levelButtonTexts.Length && levelButtonTexts[i] != null)
+            {
+                TMP_Text t = levelButtonTexts[i];
+                Material m = unlocked ? levelOpenText : levelLockedText;
+                if (m != null) t.fontSharedMaterial = m;
+                t.color = unlocked ? levelOpenTextColor : levelLockedTextColor;
+            }
+            if (levelStars == null) return;
+            for (int k = 0; k < 3; k++)
+            {
+                int s = i * 3 + k;
+                if (s >= levelStars.Length || levelStars[s] == null) continue;
+                RectTransform star = levelStars[s].rectTransform;
+                bool on = k < stars;
+                star.gameObject.SetActive(on);
+                if (on)
+                    star.anchoredPosition = new Vector2((k - (stars - 1) / 2f) * levelStarSpacing,
+                                                        star.anchoredPosition.y);
             }
         }
 

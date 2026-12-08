@@ -1,0 +1,5 @@
+# name x0 y0 x1 y1 in the 2000x1857 frame
+lv_board 71 70 1952 1853
+lv_ribbon 442 33 1579 473
+lv_tile_open 236 543 536 873
+lv_tile_locked 235 943 535 1273

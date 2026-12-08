@@ -130,6 +130,7 @@ namespace SheepCircle.EditorTools
             TitleScreenSetup.BuildAndSave();
             GameOverSetup.BuildAndSave();
             LevelCompleteSetup.BuildAndSave();
+            LevelSelectSetup.BuildAndSave();
             MapThemeSetup.BuildAndSave();
             FontSetup.SetupAndSave();
 

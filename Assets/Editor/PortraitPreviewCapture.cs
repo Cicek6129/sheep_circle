@@ -23,6 +23,8 @@ namespace SheepCircle.Editor
         const string OutDirKey = "SheepCircle.PreviewOutDir";
         const string ThemeKey = "SheepCircle.PreviewTheme";
         const string CompleteKey = "SheepCircle.PreviewComplete";
+        const string CrashKey = "SheepCircle.PreviewCrash";
+        const string LevelsKey = "SheepCircle.PreviewLevels";
 
         static string RequestPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_request.txt");
         static string LogPath => Path.Combine(Directory.GetCurrentDirectory(), "Temp", "preview_log.txt");
@@ -120,6 +122,11 @@ namespace SheepCircle.Editor
                 SessionState.SetInt(ThemeKey, theme);
                 // "complete": clear the level at once, to look at its card.
                 SessionState.SetBool(CompleteKey, Array.Exists(lines, l => l.Trim() == "complete"));
+                // "crash=Tavuk": end the level at once, that animal against the shepherd.
+                string crash = Array.Find(lines, l => l.Trim().StartsWith("crash="));
+                SessionState.SetString(CrashKey, crash != null ? crash.Trim().Substring(6) : "");
+                // "levels": open the level select.
+                SessionState.SetBool(LevelsKey, Array.Exists(lines, l => l.Trim() == "levels"));
                 File.Delete(RequestPath);
                 if (string.IsNullOrEmpty(outDir)) { Log("request had no output folder"); return; }
 
@@ -233,6 +240,14 @@ namespace SheepCircle.Editor
                         Log($"t={t:0.0} theme {theme}");
                     }
                     if (SessionState.GetBool(CompleteKey, false)) ForceLevelComplete();
+                    string crash = SessionState.GetString(CrashKey, "");
+                    if (crash.Length > 0) ForceCrash(crash);
+                    if (SessionState.GetBool(LevelsKey, false))
+                    {
+                        var hud = UnityEngine.Object.FindFirstObjectByType<HUD>();
+                        if (hud != null) hud.ShowLevelSelect(PlayerPrefs.GetInt("SheepCircle.BestLevel", 0));
+                        Log("opened level select");
+                    }
                 }
                 else if (step.action == "finish")
                 {
@@ -258,6 +273,22 @@ namespace SheepCircle.Editor
             t.GetField("perfectsThisLevel", f)?.SetValue(gm, 2);
             t.GetMethod("LevelCompleted", f)?.Invoke(gm, null);
             Log("forced level complete");
+        }
+
+        /// <summary>Ends the level as if the named animal ran into the shepherd.</summary>
+        static void ForceCrash(string animal)
+        {
+            var gm = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            if (gm == null) return;
+            const BindingFlags f = BindingFlags.Instance | BindingFlags.NonPublic;
+            Type t = typeof(GameManager);
+            var kinds = t.GetField("kinds", f)?.GetValue(gm) as AnimalKind[];
+            if (kinds == null) return;
+            AnimalKind a = Array.Find(kinds, k => string.Equals(k.displayName, animal, StringComparison.OrdinalIgnoreCase));
+            AnimalKind b = Array.Find(kinds, k => k.isShepherd) ?? kinds[0];
+            if (a == null) { Log("crash: no animal named " + animal); return; }
+            t.GetMethod("EndGame", f)?.Invoke(gm, new object[] { a, b });
+            Log("forced crash: " + animal);
         }
 
         static void SendMouse(bool down)

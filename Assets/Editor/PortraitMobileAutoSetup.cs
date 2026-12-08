@@ -141,6 +141,7 @@ namespace SheepCircle.Editor
                 {
                     modified |= SheepCircle.EditorTools.TitleScreenSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.GameOverSetup.Ensure(hud);
+                    modified |= SheepCircle.EditorTools.LevelSelectSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.WalkSetupHelper.Ensure(
                         Object.FindFirstObjectByType<GameManager>());
                     modified |= SheepCircle.EditorTools.MapThemeSetup.Ensure(

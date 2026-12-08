@@ -8,23 +8,23 @@ using static SheepCircle.EditorTools.TitleScreenSetup;
 namespace SheepCircle.EditorTools
 {
     /// <summary>
-    /// Builds the game-over card into the GameOver panel of the open scene: a gold
-    /// medallion holding the knocked-out animal, a ribbon reading TOSLADILAR!, who
-    /// crashed, two stat tiles (placed, level), the retry button and, under the
-    /// card, buttons for level select and the title screen.
+    /// Builds the game-over card into the GameOver panel of the open scene from
+    /// the painted pieces in Assets/Art/gameover (cut by
+    /// ArtSource/make_gameover_art.py): a gold medallion holding the knocked-out
+    /// animal, the TOSLADILAR! ribbon, who crashed, the placed and level numbers
+    /// on the card's drawn tiles, the TEKRAR DENE button and, under the card,
+    /// buttons for level select and the title screen.
     ///
-    /// The layout was drawn on a 390x844 phone; every number here is that drawing
-    /// times 2.77, measured from the middle of the whole group so it sits centred
-    /// on any screen height.
+    /// The group is centred on the screen, so it sits the same on any height.
     ///
     /// Built once per layout version, like <see cref="TitleScreenSetup"/>.
     /// </summary>
     public static class GameOverSetup
     {
-        const string RootName = "GameOverCard_v3";
+        const string RootName = "GameOverCard_v4";
+        const string Dir = "gameover/";
 
         static readonly Color Brown = new Color32(0x4a, 0x2a, 0x17, 0xff);
-        static readonly Color SoftBrown = new Color32(0x6b, 0x4a, 0x33, 0xff);
         static readonly Vector2 Middle = new Vector2(0.5f, 0.5f);
 
         [MenuItem("SheepCircle/Oyun Sonu Kartini Yeniden Kur")]
@@ -56,21 +56,17 @@ namespace SheepCircle.EditorTools
             Transform panel = hud != null ? hud.transform.Find("GameOver") : null;
             if (panel == null) return false;
 
-            Import("ui_card", new Vector4(100f, 122f, 100f, 100f));   // left, bottom, right, top
-            Import("ui_tile", new Vector4(56f, 56f, 56f, 56f));
-            Import("ui_medallion", Vector4.zero);
-            Import("ui_icon_home", Vector4.zero);
-            Import("ribbon_banner", Vector4.zero);
+            foreach (string piece in new[] { "go_card", "go_retry", "go_ribbon", "go_medal", "go_chip_home" })
+                Import(Dir + piece, Vector4.zero);
 
             // Board sprites (burst, stars, the KO animals) keep their own import:
             // they draw at a fixed world size on the board.
-            Sprite card = Load("ui_card"), tile = Load("ui_tile"), medallion = Load("ui_medallion"),
-                   ribbon = Load("ribbon_banner"), burst = Load("crash_burst"), stars = Load("dizzy_stars"),
-                   victim = Load("chicken_ko"), green = Load("button_green"), chip = Load("ui_chip"),
-                   levels = Load("ui_icon_levels"), home = Load("ui_icon_home");
+            Sprite card = Load(Dir + "go_card"), retryArt = Load(Dir + "go_retry"),
+                   ribbon = Load(Dir + "go_ribbon"), medal = Load(Dir + "go_medal"),
+                   home = Load(Dir + "go_chip_home"), levels = Load("title/title_chip_levels"),
+                   burst = Load("crash_burst"), stars = Load("dizzy_stars"), victim = Load("chicken_ko");
 
-            foreach (Sprite s in new[] { card, tile, medallion, ribbon, burst, stars, victim, green,
-                                         chip, levels, home })
+            foreach (Sprite s in new[] { card, retryArt, ribbon, medal, home, levels, burst, stars, victim })
             {
                 if (s == null)
                 {
@@ -88,55 +84,54 @@ namespace SheepCircle.EditorTools
 
             // ---------------------------------------------------- card
 
-            Image body = Picture("Card", root, card, Color.white);
-            body.type = Image.Type.Sliced;
-            body.rectTransform.Place(Middle, new Vector2(0f, -38.7f), new Vector2(914f, 1185f));
+            Picture("Card", root, card, Color.white).rectTransform
+                .Place(Middle, InFrame(161f, 400f, 1077f, 1591f), FrameSize(161f, 400f, 1077f, 1591f));
 
-            TextMeshProUGUI who = Text("Who", root, "", 53f, Brown);
-            who.rectTransform.Place(Middle, new Vector2(0f, 58f), new Vector2(860f, 80f));
+            // ---------------------------------------------------- medallion
 
-            TextMeshProUGUI placed = StatTile("PlacedTile", root, tile, -194f, "YERLEŞEN", "0 / 0");
-            TextMeshProUGUI level = StatTile("LevelTile", root, tile, 194f, "SEVİYE", "1");
+            // Its face is empty: the game puts whoever fell over on it.
+            Image coin = Picture("Medallion", root, medal, Color.white);
+            coin.rectTransform.Place(Middle, new Vector2(0f, 598f), new Vector2(745f, 781f) * MedalScale);
 
-            Image retry = Picture("RetryButton", root, green, Color.white);
-            retry.rectTransform.Place(Middle, new Vector2(0f, -413f), new Vector2(748f, 288f));
-            GameSceneBuilder.SetMobileButtonDefaults(retry.gameObject.AddComponent<MobileButton>());
+            var face = new Vector2(0f, -18.5f * MedalScale);   // the face sits below the crop's middle
+            float faceSize = 2f * 291f * MedalScale;
 
-            TextMeshProUGUI retryLabel = Text("Label", retry.transform, "TEKRAR DENE", 74f, Color.white);
-            // One line only: the scene setup turns wrapping on for big text, and
-            // with room for two lines it breaks the label instead of shrinking it.
-            retryLabel.rectTransform.Place(Middle, new Vector2(0f, 14f), new Vector2(600f, 110f));
-            retryLabel.fontSharedMaterial = ButtonTextMaterial(retryLabel.font);
-
-            // ---------------------------------------------------- medallion and ribbon
-
-            Image coin = Picture("Medallion", root, medallion, Color.white);
-            coin.rectTransform.Place(Middle, new Vector2(0f, 628.8f), new Vector2(482f, 482f));
-
-            Picture("Burst", coin.transform, burst, new Color(1f, 1f, 1f, 0.55f)).rectTransform
-                .Place(Middle, Vector2.zero, new Vector2(416f, 416f));
+            Picture("Burst", coin.transform, burst, new Color(1f, 1f, 1f, 0.5f)).rectTransform
+                .Place(Middle, face, Vector2.one * faceSize * 0.92f);
 
             Image ko = Picture("Victim", coin.transform, victim, Color.white);
             ko.preserveAspect = true;
-            ko.rectTransform.Place(Middle, new Vector2(0f, -33f), new Vector2(305f, 305f));
+            ko.rectTransform.Place(Middle, face + new Vector2(0f, -14f), Vector2.one * faceSize * 0.8f);
 
-            Picture("Stars", root, stars, Color.white).rectTransform
-                .Place(Middle, new Vector2(0f, 784f), new Vector2(249f, 249f));
+            Picture("Stars", coin.transform, stars, Color.white).rectTransform
+                .Place(Middle, face + new Vector2(0f, 92f), new Vector2(150f, 150f));
 
-            Image band = Picture("Ribbon", root, ribbon, Color.white);
-            band.rectTransform.Place(Middle, new Vector2(0f, 289.5f), new Vector2(1025f, 285f));
+            // ---------------------------------------------------- ribbon, text, tiles, button
 
-            TextMeshProUGUI title = Text("RibbonText", band.transform, "TOSLADILAR!", 83f, Brown);
-            title.rectTransform.Place(Middle, new Vector2(0f, 16.6f), new Vector2(760f, 120f));
-            title.characterSpacing = 3f;
+            Picture("Ribbon", root, ribbon, Color.white).rectTransform
+                .Place(Middle, InFrame(114f, 530f, 1128f, 811f), FrameSize(114f, 530f, 1128f, 811f));
+
+            TextMeshProUGUI who = Label("Who", root, "", 50f, Brown);
+            who.rectTransform.Place(Middle, new Vector2(0f, 91f), new Vector2(720f, 80f));
+            who.enableAutoSizing = true;
+            who.fontSizeMin = 34f;
+            who.fontSizeMax = 50f;
+
+            // The card has the tiles and their captions drawn on; the numbers go in.
+            TextMeshProUGUI placed = TileValue("PlacedValue", root, -166.7f);
+            TextMeshProUGUI level = TileValue("LevelValue", root, 166.7f);
+
+            Image retry = Picture("RetryButton", root, retryArt, Color.white);
+            retry.rectTransform.Place(Middle, InFrame(245f, 1223f, 992f, 1515f), FrameSize(245f, 1223f, 992f, 1515f));
+            GameSceneBuilder.SetMobileButtonDefaults(retry.gameObject.AddComponent<MobileButton>());
 
             // ---------------------------------------------------- under the card
 
-            Image levelsButton = Chip("LevelsButton", root, chip, levels, -122f);
-            Image menuButton = Chip("MenuButton", root, chip, home, 122f);
+            Image levelsButton = Chip("LevelsButton", root, levels, -105.5f);
+            Image menuButton = Chip("MenuButton", root, home, 105.5f);
 
             var so = new SerializedObject(hud);
-            so.FindProperty("gameOverTitle").objectReferenceValue = title;
+            so.FindProperty("gameOverTitle").objectReferenceValue = null;   // drawn on the ribbon
             so.FindProperty("gameOverBody").objectReferenceValue = who;
             so.FindProperty("retryButton").objectReferenceValue = retry.rectTransform;
             so.FindProperty("gameOverPlaced").objectReferenceValue = placed;
@@ -149,34 +144,50 @@ namespace SheepCircle.EditorTools
             return true;
         }
 
-        /// <summary>A small label over a big number, on a tan tile.</summary>
-        static TextMeshProUGUI StatTile(string name, Transform parent, Sprite sprite, float x,
-                                        string caption, string value)
+        // ------------------------------------------------------------ layout
+
+        // Card, ribbon and button were painted on one 1238x2000 frame; boxes are
+        // (left, top, right, bottom) there, as ArtSource/make_gameover_art.py cut
+        // them (see ArtSource/gameover_layout.txt). The card's middle, (619, 995.5),
+        // sits 4.5 units above the screen's middle, 0.867 units to a pixel.
+        const float FrameScale = 0.867f, FrameX = 619f, FrameY = 995.5f, CardLift = 4.5f;
+
+        // The medallion is drawn bigger than the mockup shows it: its 735 pixel
+        // ring is 410 units wide on the card.
+        const float MedalScale = 410f / 735f;
+
+        static Vector2 InFrame(float x0, float y0, float x1, float y1) =>
+            new Vector2(((x0 + x1) / 2f - FrameX) * FrameScale, CardLift - ((y0 + y1) / 2f - FrameY) * FrameScale);
+
+        static Vector2 FrameSize(float x0, float y0, float x1, float y1) =>
+            new Vector2(x1 - x0, y1 - y0) * FrameScale;
+
+        /// <summary>Text in the bold face itself; a faux bold on top would smear it.</summary>
+        static TextMeshProUGUI Label(string name, Transform parent, string value, float size, Color color)
         {
-            Image tile = Picture(name, parent, sprite, Color.white);
-            tile.type = Image.Type.Sliced;
-            tile.rectTransform.Place(Middle, new Vector2(x, -122f), new Vector2(360f, 205f));
+            TextMeshProUGUI t = Text(name, parent, value, size, color);
+            t.fontStyle &= ~FontStyles.Bold;
+            return t;
+        }
 
-            TextMeshProUGUI label = Text("Caption", tile.transform, caption, 36f, SoftBrown);
-            label.rectTransform.Place(Middle, new Vector2(0f, 55f), new Vector2(320f, 50f));
-            label.characterSpacing = 6f;
-
-            TextMeshProUGUI number = Text("Value", tile.transform, value, 78f, Brown);
-            number.rectTransform.Place(Middle, new Vector2(0f, -17f), new Vector2(320f, 100f));
+        /// <summary>The big number in the lower half of a drawn tile.</summary>
+        static TextMeshProUGUI TileValue(string name, Transform parent, float x)
+        {
+            TextMeshProUGUI number = Label(name, parent, "0", 72f, Brown);
+            number.rectTransform.Place(Middle, new Vector2(x, -90.4f), new Vector2(270f, 90f));
+            number.enableAutoSizing = true;
+            number.fontSizeMin = 40f;
+            number.fontSizeMax = 72f;
             return number;
         }
 
-        /// <summary>A cream square button with a brown icon under the card.</summary>
-        static Image Chip(string name, Transform parent, Sprite plate, Sprite icon, float x)
+        /// <summary>A painted square button under the card.</summary>
+        static Image Chip(string name, Transform parent, Sprite sprite, float x)
         {
-            // The plate carries a 12 unit drop shadow under its 177 unit face.
-            Image chip = Picture(name, parent, plate, Color.white);
-            chip.type = Image.Type.Sliced;
-            chip.rectTransform.Place(Middle, new Vector2(x, -776f), new Vector2(177f, 189f));
+            Image chip = Picture(name, parent, sprite, Color.white);
+            chip.preserveAspect = true;
+            chip.rectTransform.Place(Middle, new Vector2(x, -633f), new Vector2(151f, 155f));
             GameSceneBuilder.SetMobileButtonDefaults(chip.gameObject.AddComponent<MobileButton>());
-
-            Picture("Icon", chip.transform, icon, Color.white).rectTransform
-                .Place(Middle, new Vector2(0f, 6f), new Vector2(82f, 82f));
             return chip;
         }
     }

@@ -1,0 +1,5 @@
+# name x0 y0 x1 y1 in the 1238x2000 frame
+go_card 161 400 1077 1591
+go_retry 245 1223 992 1515
+go_ribbon 114 530 1128 811
+go_medal 246 100 991 881
