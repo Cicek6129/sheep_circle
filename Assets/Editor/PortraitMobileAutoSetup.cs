@@ -148,6 +148,8 @@ namespace SheepCircle.Editor
                         Object.FindFirstObjectByType<GameManager>());
                     modified |= SheepCircle.EditorTools.SfxSetup.Ensure(
                         Object.FindFirstObjectByType<AudioManager>());
+                    modified |= SheepCircle.EditorTools.SfxSetup.EnsureVoices(
+                        Object.FindFirstObjectByType<GameManager>());
                     modified |= SheepCircle.EditorTools.LevelCompleteSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.PlayHudSetup.Ensure(hud);
                     modified |= SheepCircle.EditorTools.FontSetup.Ensure(hud);

@@ -536,6 +536,7 @@ namespace SheepCircle
 
             Animal animal = entryLane.Dequeue();
             if (animal == null) return;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayVoice(animal.Kind.voice);
 
             // Shepherd exits from the top road, regular animals exit from the bottom.
             int exit = animal.IsShepherd ? RingGeometry.EXIT_LANE : RingGeometry.ENTRY_LANE;
