@@ -1579,7 +1579,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &135021393
@@ -2181,7 +2180,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &150854602
@@ -3270,7 +3268,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &297205597
@@ -6263,7 +6260,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &607427312
@@ -8044,7 +8040,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &738602813
@@ -9397,7 +9392,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &905863316
@@ -12101,7 +12095,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1124844566
@@ -12204,7 +12197,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1139653659
@@ -16492,7 +16484,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1264657522
@@ -17488,7 +17479,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1345328258
@@ -17589,7 +17579,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1351499758
@@ -17966,7 +17955,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1398625322
@@ -18405,7 +18393,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1437062801
@@ -20682,7 +20669,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1661395614
@@ -20858,7 +20844,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &1671808659
@@ -22503,7 +22488,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &1848871862
@@ -22831,7 +22815,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1870385013
@@ -23142,7 +23125,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &1885015381
@@ -23337,7 +23319,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1890723003
@@ -23699,7 +23680,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1916655846
@@ -24222,7 +24202,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &1928509963
@@ -25151,7 +25130,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1967556084
@@ -25695,7 +25673,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &1990961289
@@ -25795,7 +25772,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &1997125407
@@ -26140,7 +26116,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!222 &2028010059
@@ -26684,7 +26659,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &2052107765
@@ -27013,7 +26987,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &2065022481
@@ -27187,7 +27160,6 @@ MonoBehaviour:
   pulseAmplitude: 0.035
   pulseSpeed: 2.5
   minimumTouchSize: 120
-  hapticOnPress: 1
   playSoundOnPress: 1
   interactable: 1
 --- !u!114 &2073067888
