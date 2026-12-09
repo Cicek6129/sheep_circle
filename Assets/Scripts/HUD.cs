@@ -389,22 +389,28 @@ namespace SheepCircle
 
         int levelPage;
         int levelSelectBest;
+        int levelSelectCount;
 
         public bool IsLevelSelectActive => levelSelectPanel != null && levelSelectPanel.activeInHierarchy;
 
         int LevelsPerPage => levelButtonImages != null && levelButtonImages.Length > 0 ? levelButtonImages.Length : 1;
-        /// <summary>The last page with an unlocked level on it.</summary>
-        int LastLevelPage => levelSelectBest / LevelsPerPage;
+        /// <summary>The page with the last level on it, locked or not.</summary>
+        int LastLevelPage => Mathf.Max(0, levelSelectCount - 1) / LevelsPerPage;
 
-        /// <summary>Opens level select on the page with the furthest unlocked level.</summary>
-        public void ShowLevelSelect(int bestLevel)
+        /// <summary>Opens level select on the page with the furthest unlocked level.
+        /// Every level shows, the locked ones too, so the player sees how far there is to go.</summary>
+        /// <param name="levelCount">The authored levels; 0 counts the level book.</param>
+        public void ShowLevelSelect(int bestLevel, int levelCount = 0)
         {
             if (levelSelectPanel == null) return;
             levelSelectPanel.SetActive(true);
             if (playHud != null) playHud.SetActive(false);
 
             levelSelectBest = Mathf.Max(0, bestLevel);
-            levelPage = LastLevelPage;
+            if (levelCount <= 0) levelCount = LevelBook.Levels().Length;
+            // Past the book the levels go on looping; show as far as the player got.
+            levelSelectCount = Mathf.Max(levelCount, levelSelectBest + 1);
+            levelPage = Mathf.Min(levelSelectBest / LevelsPerPage, LastLevelPage);
             ShowLevelPage();
         }
 
@@ -437,6 +443,9 @@ namespace SheepCircle
                 for (int i = 0; i < levelButtonImages.Length; i++)
                 {
                     int level = first + i;
+                    // The last page may be part full.
+                    if (levelButtonImages[i] != null) levelButtonImages[i].gameObject.SetActive(level < levelSelectCount);
+                    if (level >= levelSelectCount) continue;
                     bool unlocked = level <= levelSelectBest;
                     if (i < levelButtonTexts.Length && levelButtonTexts[i] != null)
                         levelButtonTexts[i].text = (level + 1).ToString();
@@ -519,7 +528,8 @@ namespace SheepCircle
             
             for (int i = 0; i < levelButtonImages.Length; i++)
             {
-                if (levelButtonImages[i] != null && RectTransformUtility.RectangleContainsScreenPoint(levelButtonImages[i].rectTransform, screenPos, null))
+                if (levelButtonImages[i] != null && levelButtonImages[i].gameObject.activeInHierarchy
+                    && RectTransformUtility.RectangleContainsScreenPoint(levelButtonImages[i].rectTransform, screenPos, null))
                 {
                     return levelPage * LevelsPerPage + i;
                 }

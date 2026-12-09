@@ -152,7 +152,7 @@ namespace SheepCircle
                     }
                     else
                     {
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     return;
                 }
@@ -199,7 +199,7 @@ namespace SheepCircle
                 if (waitingToStart && hud.IsPointerOverLevelsButton(pos))
                 {
                     hud.TriggerButtonTap(hud.LevelsButton);
-                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     return;
                 }
             }
@@ -215,7 +215,7 @@ namespace SheepCircle
                 }
                 else if (!waitingToStart && !gameOver && !levelComplete)
                 {
-                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     return;
                 }
                 else if (waitingToStart)
@@ -265,7 +265,7 @@ namespace SheepCircle
                     else if (hud.IsPointerOverLevelCompleteLevelsButton(pos))
                     {
                         hud.TriggerButtonTap(hud.LevelCompleteLevelsButton);
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     else if (hud.IsPointerOverLevelCompleteMenuButton(pos))
                     {
@@ -290,7 +290,7 @@ namespace SheepCircle
                     else if (hud.IsPointerOverGameOverLevelsButton(pos))
                     {
                         hud.TriggerButtonTap(hud.GameOverLevelsButton);
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     else if (hud.IsPointerOverGameOverMenuButton(pos))
                     {
