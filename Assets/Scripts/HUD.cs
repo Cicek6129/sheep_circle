@@ -48,8 +48,27 @@ namespace SheepCircle
 
         [Header("Sound")]
         [SerializeField] UnityEngine.UI.Image soundButtonImage;
+        [Tooltip("The icon on the sound button; when set it, not the button, swaps sprites.")]
+        [SerializeField] UnityEngine.UI.Image soundButtonIcon;
         [SerializeField] Sprite soundOnSprite;
         [SerializeField] Sprite soundOffSprite;
+
+        [Header("Top Bar")]
+        [Tooltip("One per animal, left to right: pale to come, green placed, gold PERFECT.")]
+        [SerializeField] UnityEngine.UI.Image[] progressSegments;
+        [Tooltip("The segments are laid out to fit this box.")]
+        [SerializeField] RectTransform progressSegmentArea;
+        [Tooltip("The stars the level is heading for, from the PERFECT landings so far.")]
+        [SerializeField] UnityEngine.UI.Image[] progressStars;
+        [Tooltip("\"3. yıldız için 2 MÜKEMMEL daha\".")]
+        [SerializeField] TMP_Text starHintText;
+        [SerializeField] Color segmentTodo = new Color(1f, 1f, 1f, 0.45f);
+        [SerializeField] Color segmentPlaced = new Color32(0x84, 0xc8, 0x45, 0xff);
+        [SerializeField] Color segmentPerfect = new Color32(0xf6, 0xc2, 0x3a, 0xff);
+
+        int shownPlaced;
+        int shownPerfects;
+        bool[] segmentIsPerfect = new bool[0];
 
         [Header("Level")]
         [Tooltip("Displays the current level number (e.g. 'LEVEL 3'). Optional.")]
@@ -123,7 +142,7 @@ namespace SheepCircle
 
         public void SetScore(int score) => scoreText.text = score.ToString();
 
-        public void SetBest(int best) => bestText.text = $"REKOR  {best}";
+        public void SetBest(int best) => bestText.text = $"REKOR {best}";
 
         // ----------------------------------------------------------- level info
 
@@ -132,9 +151,77 @@ namespace SheepCircle
             if (levelText != null) levelText.text = $"SEVİYE {level}";
         }
 
-        public void SetProgress(int placed, int total)
+        /// <param name="perfects">PERFECT landings so far this level.</param>
+        public void SetProgress(int placed, int total, int perfects)
         {
             if (progressText != null) progressText.text = $"{placed} / {total}";
+
+            // Which landings were PERFECT: the ones since the last call that
+            // brought the count up. A new level or a retry starts from zero.
+            if (placed <= 0 || segmentIsPerfect.Length != total || placed < shownPlaced)
+            {
+                segmentIsPerfect = new bool[Mathf.Max(0, total)];
+                shownPlaced = 0;
+                shownPerfects = 0;
+            }
+            int newPerfects = Mathf.Max(0, perfects - shownPerfects);
+            for (int i = placed - 1; i >= shownPlaced && newPerfects > 0; i--, newPerfects--)
+                if (i < segmentIsPerfect.Length) segmentIsPerfect[i] = true;
+            shownPlaced = placed;
+            shownPerfects = perfects;
+
+            ShowSegments(placed, total);
+            ShowStarOutlook(placed, total, perfects);
+        }
+
+        void ShowSegments(int placed, int total)
+        {
+            if (progressSegments == null || progressSegments.Length == 0) return;
+
+            int n = Mathf.Min(total, progressSegments.Length);
+            float areaWidth = progressSegmentArea != null ? progressSegmentArea.rect.width : 500f;
+            const float gap = 10f, maxWidth = 56f;
+            float width = n > 0 ? Mathf.Min(maxWidth, (areaWidth - gap * (n - 1)) / n) : maxWidth;
+            float span = n * width + (n - 1) * gap;
+
+            for (int i = 0; i < progressSegments.Length; i++)
+            {
+                var seg = progressSegments[i];
+                if (seg == null) continue;
+                bool shown = i < n;
+                seg.gameObject.SetActive(shown);
+                if (!shown) continue;
+
+                RectTransform r = seg.rectTransform;
+                r.sizeDelta = new Vector2(width, r.sizeDelta.y);
+                r.anchoredPosition = new Vector2(-span / 2f + width / 2f + i * (width + gap), 0f);
+                seg.color = i >= placed ? segmentTodo
+                          : i < segmentIsPerfect.Length && segmentIsPerfect[i] ? segmentPerfect
+                          : segmentPlaced;
+            }
+        }
+
+        /// <summary>Lights the stars the PERFECT landings so far are worth, and
+        /// says how many more the next one needs while it can still be had.</summary>
+        void ShowStarOutlook(int placed, int total, int perfects)
+        {
+            int stars = LevelProgress.StarsEarned(perfects, total);
+            if (progressStars != null)
+                for (int i = 0; i < progressStars.Length; i++)
+                    if (progressStars[i] != null) progressStars[i].color = i < stars ? Color.white : StarOff;
+
+            if (starHintText == null) return;
+            string hint = "";
+            if (stars < 3 && total > 0)
+            {
+                int next = stars + 1;
+                // StarsEarned: two stars from a third PERFECT, three from two thirds.
+                int needed = next == 2 ? (total + 2) / 3 : (2 * total + 2) / 3;
+                int more = needed - perfects;
+                if (more > 0 && more <= total - placed)
+                    hint = $"{next}. yıldız için {more} MÜKEMMEL daha";
+            }
+            starHintText.text = hint;
         }
 
         /// <param name="perfects">Animals slotted in with a perfect gap.</param>
@@ -268,8 +355,9 @@ namespace SheepCircle
             if (AudioManager.Instance == null) return;
 
             bool muted = AudioManager.Instance.IsMuted;
-            if (soundButtonImage != null)
-                soundButtonImage.sprite = muted ? soundOffSprite : soundOnSprite;
+            var soundImage = soundButtonIcon != null ? soundButtonIcon : soundButtonImage;
+            if (soundImage != null)
+                soundImage.sprite = muted ? soundOffSprite : soundOnSprite;
             if (titleSoundIcon != null)
                 titleSoundIcon.sprite = muted ? titleSoundOffSprite : titleSoundOnSprite;
         }

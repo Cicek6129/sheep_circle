@@ -365,7 +365,7 @@ namespace SheepCircle
             }
 
             hud.SetLevel(level + 1);
-            hud.SetProgress(0, totalRegularToSend);
+            hud.SetProgress(0, totalRegularToSend, 0);
             hud.HideLevelComplete();
             hud.HideGameOver();
 
@@ -643,7 +643,7 @@ namespace SheepCircle
 
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaced(animalsPlaced + 1);
                     animalsPlaced++;
-                    hud.SetProgress(animalsPlaced, totalRegularToSend);
+                    hud.SetProgress(animalsPlaced, totalRegularToSend, perfectsThisLevel);
                     hud.SetScore(animalsPlaced);
                 }
             }
