@@ -25,6 +25,9 @@ namespace SheepCircle
         [SerializeField, Range(0f, 1f)] float placedVolume = 0.75f;
         [SerializeField, Range(0f, 1f)] float crashVolume = 1f;
         [SerializeField, Range(0f, 1f)] float jingleVolume = 0.8f;
+        [SerializeField, Range(0f, 1f)] float voiceVolume = 0.85f;
+        [Tooltip("Each call is pitched up or down by up to this much, so a run of sheep do not all sound alike.")]
+        [SerializeField, Range(0f, 0.2f)] float voicePitchSpread = 0.06f;
         [Tooltip("Lets the crash ring out before the game-over tune starts.")]
         [SerializeField] float gameOverDelay = 0.45f;
 
@@ -34,6 +37,7 @@ namespace SheepCircle
         AudioSource source;     // one-shots
         AudioSource placed;     // its own source, so its pitch does not bend the others
         AudioSource jingle;     // level complete / game over: one at a time
+        AudioSource voice;      // animal calls, with their own pitch
 
         public bool IsMuted { get; private set; }
 
@@ -50,6 +54,7 @@ namespace SheepCircle
             source = NewSource();
             placed = NewSource();
             jingle = NewSource();
+            voice = NewSource();
 
             if (tapClip == null) tapClip = AudioGenerator.GenerateTapSound();
             if (releaseClip == null) releaseClip = tapClip;
@@ -84,6 +89,14 @@ namespace SheepCircle
         public void PlayRelease()
         {
             if (!IsMuted) source.PlayOneShot(releaseClip, releaseVolume);
+        }
+
+        /// <summary>An animal's own call as it heads onto the ring.</summary>
+        public void PlayVoice(AudioClip clip)
+        {
+            if (IsMuted || clip == null) return;
+            voice.pitch = 1f + Random.Range(-voicePitchSpread, voicePitchSpread);
+            voice.PlayOneShot(clip, voiceVolume);
         }
 
         /// <summary>An animal placed safely; <paramref name="count"/> is how many

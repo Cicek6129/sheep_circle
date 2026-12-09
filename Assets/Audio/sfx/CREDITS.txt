@@ -1,0 +1,23 @@
+Animal calls (voice_*.wav)
+
+Cut from field recordings on Freesound, all under Creative Commons 0
+(public domain dedication: free to use, commercial use included, no
+attribution required). Credited here anyway, with thanks.
+
+  voice_sheep.wav     "Twin Lambs Baa-ing" by satoristudios3
+                      https://freesound.org/people/satoristudios3/sounds/692898/
+  voice_cow.wav       "Moo 2 - Moo Moo the Cow" by manofham
+                      https://freesound.org/people/manofham/sounds/700379/
+  voice_goat.wav      "Goat Baa.mp3" by satoristudios3
+                      https://freesound.org/people/satoristudios3/sounds/677217/
+  voice_chicken.wav   "Chicken clucking" by Breviceps
+                      https://freesound.org/people/Breviceps/sounds/456803/
+  voice_shepherd.wav  "028_pretty_girl_whistle.wav" by freesound
+                      https://freesound.org/people/freesound/sounds/50184/
+
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+The source recordings are kept in ArtSource/recordings; the calls were cut,
+cleaned and slightly raised in pitch by ArtSource/trim_animal_calls.py.
+
+The other sounds in this folder are synthesised by ArtSource/make_sfx.py.

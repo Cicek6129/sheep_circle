@@ -41,6 +41,10 @@ namespace SheepCircle
         [SerializeField] float releaseCooldown = 0.34f;
         [SerializeField] float restartDelay = 0.6f;
         [SerializeField] float levelCompleteDelay = 1.5f;
+        [Tooltip("A landing counts as PERFECT when it ends up at most this far (world units) " +
+                 "past touching distance from the nearest animal. 0.5 gives a 0.17-0.4 s timing " +
+                 "window on the authored levels; ArtSource/level_solver.py checks it.")]
+        [SerializeField] float perfectMargin = 0.5f;
 
         const string BestLevelKey = "SheepCircle.BestLevel";
 
@@ -148,7 +152,7 @@ namespace SheepCircle
                     }
                     else
                     {
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     return;
                 }
@@ -195,7 +199,7 @@ namespace SheepCircle
                 if (waitingToStart && hud.IsPointerOverLevelsButton(pos))
                 {
                     hud.TriggerButtonTap(hud.LevelsButton);
-                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     return;
                 }
             }
@@ -211,7 +215,7 @@ namespace SheepCircle
                 }
                 else if (!waitingToStart && !gameOver && !levelComplete)
                 {
-                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                    hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     return;
                 }
                 else if (waitingToStart)
@@ -261,7 +265,7 @@ namespace SheepCircle
                     else if (hud.IsPointerOverLevelCompleteLevelsButton(pos))
                     {
                         hud.TriggerButtonTap(hud.LevelCompleteLevelsButton);
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     else if (hud.IsPointerOverLevelCompleteMenuButton(pos))
                     {
@@ -286,7 +290,7 @@ namespace SheepCircle
                     else if (hud.IsPointerOverGameOverLevelsButton(pos))
                     {
                         hud.TriggerButtonTap(hud.GameOverLevelsButton);
-                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0));
+                        hud.ShowLevelSelect(PlayerPrefs.GetInt(BestLevelKey, 0), levels != null ? levels.Length : 0);
                     }
                     else if (hud.IsPointerOverGameOverMenuButton(pos))
                     {
@@ -361,7 +365,7 @@ namespace SheepCircle
             }
 
             hud.SetLevel(level + 1);
-            hud.SetProgress(0, totalRegularToSend);
+            hud.SetProgress(0, totalRegularToSend, 0);
             hud.HideLevelComplete();
             hud.HideGameOver();
 
@@ -479,11 +483,7 @@ namespace SheepCircle
                 PlayerPrefs.Save();
             }
 
-            int earnedStars = 1;
-            if (perfectsThisLevel >= totalRegularToSend && totalRegularToSend > 0)
-                earnedStars = 3;
-            else if (perfectsThisLevel > 0)
-                earnedStars = 2;
+            int earnedStars = LevelProgress.StarsEarned(perfectsThisLevel, totalRegularToSend);
 
             LevelProgress.SaveStars(currentLevel, earnedStars);
 
@@ -536,6 +536,7 @@ namespace SheepCircle
 
             Animal animal = entryLane.Dequeue();
             if (animal == null) return;
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayVoice(animal.Kind.voice);
 
             // Shepherd exits from the top road, regular animals exit from the bottom.
             int exit = animal.IsShepherd ? RingGeometry.EXIT_LANE : RingGeometry.ENTRY_LANE;
@@ -631,7 +632,6 @@ namespace SheepCircle
                     }
 
                     // A perfect pass is when the distance is very close to the crash radius.
-                    float perfectMargin = 0.25f; 
                     if (minDistanceSq < float.MaxValue)
                     {
                         float dist = Mathf.Sqrt(minDistanceSq);
@@ -644,7 +644,7 @@ namespace SheepCircle
 
                     if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaced(animalsPlaced + 1);
                     animalsPlaced++;
-                    hud.SetProgress(animalsPlaced, totalRegularToSend);
+                    hud.SetProgress(animalsPlaced, totalRegularToSend, perfectsThisLevel);
                     hud.SetScore(animalsPlaced);
                 }
             }

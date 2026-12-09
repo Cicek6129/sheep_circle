@@ -578,7 +578,6 @@ namespace SheepCircle.EditorTools
             so.FindProperty("pulseAmplitude").floatValue = 0.035f;
             so.FindProperty("pulseSpeed").floatValue = 2.5f;
             so.FindProperty("minimumTouchSize").floatValue = 120f;
-            so.FindProperty("hapticOnPress").boolValue = true;
             so.FindProperty("playSoundOnPress").boolValue = true;
             so.FindProperty("interactable").boolValue = true;
             so.ApplyModifiedPropertiesWithoutUndo();

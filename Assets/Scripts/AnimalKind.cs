@@ -33,6 +33,10 @@ namespace SheepCircle
                  "the standing sprite.")]
         public Sprite[] walkFrames;
 
+        [Header("Sound")]
+        [Tooltip("Its call, played as it is sent onto the ring.")]
+        public AudioClip voice;
+
         [Header("Gameplay")]
         [Tooltip("World-space diameter of the animal.")]
         public float size = 0.62f;
