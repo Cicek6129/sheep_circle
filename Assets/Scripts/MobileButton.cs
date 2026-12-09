@@ -5,7 +5,8 @@ namespace SheepCircle
 {
     /// <summary>
     /// Universal mobile button component. Provides press/release bounce animation,
-    /// optional idle pulse, minimum touch target enforcement, and haptic feedback.
+    /// optional idle pulse and minimum touch target enforcement. No vibration:
+    /// Android's only one lasts half a second and shook the phone on every tap.
     /// Attach to any UI element with a RectTransform to give it a native mobile feel.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
@@ -39,8 +40,6 @@ namespace SheepCircle
         [SerializeField] float minimumTouchSize = 120f;
 
         [Header("Feedback")]
-        [Tooltip("Play a short haptic vibration on press (mobile only).")]
-        [SerializeField] bool hapticOnPress;
 
         [Tooltip("Play tap sound through AudioManager on press.")]
         [SerializeField] bool playSoundOnPress = true;
@@ -119,13 +118,6 @@ namespace SheepCircle
 
             isPressed = true;
 
-            if (hapticOnPress)
-            {
-#if UNITY_ANDROID || UNITY_IOS
-                Handheld.Vibrate();
-#endif
-            }
-
             if (playSoundOnPress && AudioManager.Instance != null)
                 AudioManager.Instance.PlayTap();
 
@@ -148,13 +140,6 @@ namespace SheepCircle
         public void Tap()
         {
             if (!interactable) return;
-
-            if (hapticOnPress)
-            {
-#if UNITY_ANDROID || UNITY_IOS
-                Handheld.Vibrate();
-#endif
-            }
 
             if (playSoundOnPress && AudioManager.Instance != null)
                 AudioManager.Instance.PlayTap();

@@ -147,7 +147,6 @@ namespace SheepCircle
             nextMBSo.FindProperty("pulseAmplitude").floatValue = 0.035f;
             nextMBSo.FindProperty("pulseSpeed").floatValue = 2.5f;
             nextMBSo.FindProperty("minimumTouchSize").floatValue = 120f;
-            nextMBSo.FindProperty("hapticOnPress").boolValue = true;
             nextMBSo.FindProperty("playSoundOnPress").boolValue = true;
             nextMBSo.FindProperty("interactable").boolValue = true;
             nextMBSo.ApplyModifiedPropertiesWithoutUndo();
